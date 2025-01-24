@@ -1,0 +1,204 @@
+# Factions
+
+Welcome to the Factions wiki! Below you will find useful instructions on how to setup/configure the Factions Spigot/Paper plugin, as well as lists of commands and other useful resources that will help you successfully run a Factions Minecraft server.
+
+## Commands
+Here is a list of all the Factions commands. Each command will be explained in further detail below.
+* **/f ?,h,help [page=1]** - lists all factions commands in-game
+* **/f list [page=1]** - lists all factions
+* **/f f,faction [faction=you]** - displays faction information
+* **/f player [player=you]** - displays player information
+* **/f status [page=1] [faction=you] [sort=time]** - display faction status
+* **/f join <faction>** - join a faction
+* **/f leave** - leave your current faction
+* **/f warp** - use faction warps
+    * **/f warp go <warp> [faction=you]** - teleport to a specific faction warp
+    * **/f warp list [faction=you] [page=1]** - list all faction warps
+    * **/f warp add,create <name> [faction=you]** - add a new faction warp
+    * **/f warp remove <warp> [faction=you]** - remove a faction warp
+* **/f map [on/off=once]** - show faction territory/claims map
+* **/f create,new <name>** - create a new faction
+* **/f name <new name> [faction=you]** - set your faction's name
+* **/f description <desc>** - change your faction's description
+* **/f motd [new=read]** - see the faction motd (message of the day)
+* **/f sethome [faction=you]** - set your faction home
+* **/f unsethome [faction=you]** - unset your faction home
+* **/f invite** - manage faction invites
+* **/f kick** - kick a player from your faction
+* **/f title [title=none]** - set a player's faction title
+* **/f rank** - manage faction ranks
+    * **/f rank set <player><rank>** - set a player's faction rank
+    * **/f rank show <player>** - display a player's faction rank
+    * **/f rank list [page=1][faction=you]** - list faction ranks
+    * **/f rank edit** - edit faction ranks
+        * **/f rank edit create <name> <priority> [prefix=none] [faction=you]** - create a new faction rank
+        * **/f rank edit delete <rank> [faction=you]** - delete a faction rank
+        * **/f rank edit name <rank> <new name> [faction=you]** - set a faction rank's name
+        * **/f rank edit prefix <rank> <new prefix> [faction=you]** - set a faction rank's prefix
+        * **/f rank edit priority <rank> <new priority> [faction=you]** - set a faction rank's priority
+* **/f money** - manage faction money
+    * **/f money balance [faction=you]** - display faction money
+    * **/f money deposit <amount> [faction=you]** - deposit money into the faction bank
+    * **/f money withdraw <amount> [faction=you]** - withdraw money from the faction bank
+    * **/f money ff <amount> <faction> <faction>** - transfer money between factions
+    * **/f money fp <amount> <faction> <player>** - transfer money from faction to player
+    * **/f money pf <amount> <player> <faction>** - transfer money from player to faction
+* **/f top <Topcategory> [page=1]** - display a list of top factions
+* **/f seeChunk,sc [active=toggle]** - display faction info about the chunk you're in
+* **/f seeChunkOld,sco** - display faction info about the chunk you're in (old)
+* **/f territorytitles,tt [on|off=toggle]** - toggle faction territory titles (when entering/leaving a faction's territory)
+* **/f claim** - claim faction territory
+* **/f unclaim** - unclaim faction territory
+* **/f access** - manage faction access
+* **/f relation** - manage faction relations
+* **/f perm** - manage/change faction permissions
+* **/f flag** - manage faction flags
+* **/f unstuck** - teleport to the nearest wilderness
+* **/f override,admin [on/off=flip]** - toggle faction override/admin mode
+* **/f disband [faction=you]** - disband a faction
+* **/f powerBoost** - manage faction powerboosts
+* **/f setpower,sp** - set a faction's power
+* **/f config** - modify faction config
+* **/f clean** - clean the factions database
+* **/f v,version** - display plugin version
+
+
+## Command Permissions
+Below is a list of all permission nodes that must be assigned in order for a player to use the corresponding faction commands. Note that this only gives them overall server permission to run the command (meaning they can type it into the chat). Even if they have that permission, some commands also require permission _within their faction_ to actually use that command, as some commands are still limited to only specific ranks within the faction.
+
+### General Player Permissions
+* `factions.basecommand`: {description: use factions base command, default: false}
+* `factions.access`: manage faction access (if the player also has permission within the faction)
+    * `factions.access.deny`: deny faction access
+        * `factions.access.deny.one`: deny access in a single chunk
+        * `factions.access.deny.fill`: deny access by filling
+        * `factions.access.deny.square`: deny access by square and radius
+        * `factions.access.deny.circle`: deny access by circle and radius
+    * `factions.access.grant`: grant faction access
+        * `factions.access.grant.one`: grant access in a single chunk
+        * `factions.access.grant.fill`: grant access by filling
+        * `factions.access.grant.square`: grant access by square and radius
+        * `factions.access.grant.circle`: grant access by circle and radius
+    * `factions.access.inspect`: inspect where someone has access
+    * `factions.access.view`: view access
+* `factions.chunkname`: {description: set chunk name, default: false}
+* `factions.claim`: {description: claim faction territory, default: false}
+    * `factions.claim.one`: {description: claim a single chunk, default: false}
+    * `factions.claim.auto`: {description: claim as you walk around, default: false}
+    * `factions.claim.fill`: {description: claim by filling, default: false}
+    * `factions.claim.square`: {description: claim by square and radius, default: false}
+    * `factions.claim.circle`: {description: claim by circle and radius, default: false}
+    * `factions.claim.all`: {description: claim all faction land, default: false}
+* `factions.create`: {description: create new faction, default: false}
+* `factions.description`: {description: change faction description, default: false}
+* `factions.disband`: {description: disband faction, default: false}
+* `factions.documentation`: {description: show documentation, default: false}
+    * `factions.documentation.flags`: {description: show flag documentation, default: false}
+    * `factions.documentation.power`: {description: show power documentation, default: false}
+    * `factions.documentation.perms`: {description: show perms documentation, default: false}
+    * `factions.documentation.ranks`: {description: show rank documentation, default: false}
+    * `factions.documentation.tax`: {description: show tax documentation, default: false}
+    * `factions.documentation.warps`: {description: show warp documentation, default: false}
+* `factions.expansions`: {description: list expansions, default: false}
+* `factions.faction`: {description: show faction information, default: false}
+* `factions.flag`: {description: manage faction flags, default: false}
+    * `factions.flag.list`: {description: list flags, default: false}
+    * `factions.flag.set`: {description: set flags, default: false}
+    * `factions.flag.show`: {description: show flags, default: false}
+* `factions.fly`: {description: faction fly, default: false}
+    * `factions.fly.other`: {description: set faction fly for others, default: false}
+* `factions.invite`: {description: manage invites, default: false}
+    * `factions.invite.list`: {description: list invited players, default: false}
+        * `factions.invite.list.other`: {description: list invited players of another factions, default: false}
+    * `factions.invite.add`: {description: invite player, default: false}
+    * `factions.invite.remove`: {description: revoke an invite, default: false}
+* `factions.join`: {description: join faction, default: false}
+* `factions.join.others`: {description: have another player join faction, default: false}
+* `factions.kick`: {description: kick player from faction, default: false}
+* `factions.leave`: {description: leave your faction, default: false}
+* `factions.list`: {description: list all factions, default: false}
+* `factions.map`: {description: show territory map, default: false}
+* `factions.money`: {description: manage faction money, default: false}
+    * `factions.money.balance`: {description: show faction money, default: false}
+    * `factions.money.balance.any`: {description: show another factions money, default: false}
+    * `factions.money.deposit`: {description: deposit to faction, default: false}
+    * `factions.money.f2f`: {description: transfer f --> f, default: false}
+    * `factions.money.f2p`: {description: transfer f --> p, default: false}
+    * `factions.money.p2f`: {description: transfer p --> f, default: false}
+    * `factions.money.withdraw`: {description: withdraw from faction, default: false}
+* `factions.motd`: {description: faction motd, default: false}
+* `factions.open`: {description: set if invitation is required to join, default: false}
+* `factions.perm`: {description: change faction permissions, default: false}
+    * `factions.perm.list`: {description: list perms, default: false}
+    * `factions.perm.set`: {description: set perms, default: false}
+    * `factions.perm.show`: {description: show who has perm, default: false}
+    * `factions.perm.view`: {description: view perms given to, default: false}
+    * `factions.perm.viewall`: {description: view all perms held by, default: false}
+* `factions.player`: {description: show player information}
+* `factions.rank`: {description: manage/show ranks, default: false}
+    * `factions.rank.show`: {description: show rank, default: false}
+    * `factions.rank.set`: {description: set rank, default: false}
+    * `factions.rank.list`: {description: list ranks, default: false}
+    * `factions.rank.edit`: {description: edit ranks, default: false}
+    * `factions.rank.edit.create`: {description: create rank, default: false}
+    * `factions.rank.edit.name`: {description: set rank name, default: false}
+    * `factions.rank.edit.prefix`: {description: set rank prefix, default: false}
+    * `factions.rank.edit.priority`: {description: set rank priority, default: false}
+    * `factions.rank.edit.delete`: {description: delete rank, default: false}
+* `factions.relation`: {description: manage faction relations, default: false}
+    * `factions.relation.list`: {description: list all factions with certain relation, default: false}
+    * `factions.relation.set`: {description: set relation wish to another faction, default: false}
+    * `factions.relation.wishes`: {description: list the relation wishes, default: false}
+* `factions.seechunk`: {description: see the chunk you stand in, default: false}
+* `factions.seechunkold`: {description: see the chunk you stand in, default: false}
+* `factions.status`: {description: show status, default: false}
+* `factions.tax`: {description: manage taxes, default: false}
+    * `factions.tax.faction`: {description: show faction tax, default: false}
+    * `factions.tax.player`: {description: show player tax, default: false}
+    * `factions.tax.run`: {description: run a tax collection, default: false}
+    * `factions.tax.set`: {description: set taxes, default: false}
+* `factions.name`: {description: set faction name, default: false}
+* `factions.title`: {description: set player title, default: false}
+    * `factions.title.color`: {description: set player title with color, default: false}
+* `factions.territorytitles`: {description: toggle territory titles, default: false}
+* `factions.top`: {description: show faction top, default: false}
+* `factions.unclaim`: {description: unclaim faction territory, default: false}
+    * `factions.unclaim.one`: {description: unclaim a single chunk, default: false}
+    * `factions.unclaim.auto`: {description: unclaim as you walk around, default: false}
+    * `factions.unclaim.fill`: {description: unclaim by filling, default: false}
+    * `factions.unclaim.square`: {description: unclaim by square and radius, default: false}
+    * `factions.unclaim.circle`: {description: unclaim by circle and radius, default: false}
+    * `factions.unclaim.all`: {description: unclaim all faction land, default: false}
+* `factions.vote`: {description: vote in faction votes, default: false}
+    * `factions.vote.do`: {description: do vote, default: false}
+    * `factions.vote.list`: {description: list votes, default: false}
+    * `factions.vote.show`: {description: show vote result, default: false}
+    * `factions.vote.create`: {description: create a vote, default: false}
+    * `factions.vote.remove`: {description: remove a vote, default: false}
+* `factions.warp`: {description: use warps, default: false}
+    * `factions.warp.go`: {description: go to a warp, default: false}
+    * `factions.warp.list`: {description: list warps, default: false}
+    * `factions.warp.add`: {description: add new warp, default: false}
+    * `factions.warp.remove`: {description: remove warp, default: false}
+* `factions.unstuck`: {description: teleport to nearest wilderness, default: false}
+* `factions.config`: {description: edit the factions config, default: false}
+* `factions.version`: {description: see plugin version, default: false}
+
+### Server Operator/Admin Permissions
+* `factions.override`: enable admin override mode
+* `factions.clean`: clean the factions database
+* `factions.moneyconvert`: {description: convert to the new money system, default: false}
+* `factions.powerboost`: manage powerboosts
+    * `factions.powerboost.faction`: {description: manage faction powerboost, default: false}
+        * `factions.powerboost.faction.add`:add faction powerboost
+        * `factions.powerboost.faction.multiply`: multiply faction powerboost
+        * `factions.powerboost.faction.set`: set faction powerboost
+        * `factions.powerboost.faction.show`: show faction powerboost
+        * `factions.powerboost.faction.take`:take faction powerboost
+    * `factions.powerboost.player`: manage player powerboosts
+        * `factions.powerboost.player.add`: add player powerboost
+        * `factions.powerboost.player.multiply`: multiply player powerboost
+        * `factions.powerboost.player.set`: set player powerboost
+        * `factions.powerboost.player.show`: display player powerboost
+        * `factions.powerboost.player.take`: take player powerboost
+* `factions.setpower`: set a faction or player's power
