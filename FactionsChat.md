@@ -29,7 +29,7 @@ Welcome to the FactionsChat Wiki! Below you will find useful instructions on how
 
 | Command | Description |
 |---------|-------------|
-| `/factionschat reload` | Reloads the plugin configuration (requires permission) |
+| `/f c reload` | Reloads the plugin configuration (requires permission) |
 
 ---
 
