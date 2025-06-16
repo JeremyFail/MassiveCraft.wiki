@@ -140,7 +140,7 @@ For more details on formatting and color codes, see the [Minecraft Formatting Co
 ## Troubleshooting
 
 - Ensure all dependencies are installed and up to date.
-- Use `/factionschat reload` after editing `config.yml`.
+- Use `/f c reload` after editing `config.yml`.
 - Check permissions if users cannot access certain channels.
 
 ---
