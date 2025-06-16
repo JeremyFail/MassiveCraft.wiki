@@ -149,6 +149,10 @@ Here's a breakdown of what each of these settings does:
 - Check permissions if players cannot create or use gates.
 - Ensure your frame and fill materials are allowed in the config.
 
+For more help, open an issue on GitHub.
+
 ---
 
-For more help, open an issue on GitHub.
+## Credits
+
+Continuation of [CreativeGates 3](https://github.com/magnusulf/CreativeGates) by Madus, which was a continuation of [MassiveCraft CreativeGates 2](https://github.com/MassiveCraft/CreativeGates) by Cayorion and Ulumulu1510.
