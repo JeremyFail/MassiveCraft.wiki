@@ -1,5 +1,7 @@
 # Factions
 
+**_UNDER CONSTRUCTION_**
+
 Welcome to the Factions wiki! 
 
 Below you will find useful instructions on how to setup/configure the Factions Spigot/Paper plugin, as well as lists of commands and other useful resources that will help you successfully run a Factions Minecraft server.
