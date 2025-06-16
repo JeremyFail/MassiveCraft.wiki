@@ -18,7 +18,7 @@ Below you will find useful instructions on how to setup/configure the CreativeGa
    - The frame must also contain two emerald blocks (this is configurable by server admins - contact your server administrator to find out the rules for the server you're playing on).
 
 2. **Activate the Portal:**  
-   - A [Clock](https://minecraft.wiki/w/Clock) is used for the initial creation of the gate. Note: The item used to create a gate can be configured by server admins - contact your server administrator to find out the rules for the server you're playing on.
+   - A [Clock](https://minecraft.wiki/w/Clock) is used for the initial creation of the gate. **Note:** The item used to create a gate can be configured by server admins - contact your server administrator to find out the rules for the server you're playing on.
    - Name the clock with an [Anvil](https://minecraft.wiki/w/Anvil) and click the inside of the gate frame with the clock. 
    - A gate will be created using the clock name as the gate network name.
    - Mind where you stand when you create the gate. That location will be used as the exit location for this gate.
