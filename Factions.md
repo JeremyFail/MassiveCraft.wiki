@@ -202,3 +202,9 @@ Below is a list of all permission nodes that must be assigned in order for a pla
         * `factions.powerboost.player.show`: display player powerboost
         * `factions.powerboost.player.take`: take player powerboost
 * `factions.setpower`: set a faction or player's power
+
+---
+
+## Credits
+
+Continuation of [Factions 3](https://github.com/magnusulf/Factions) by Madus, which was a continuation of [MassiveCraft Factions 2](https://github.com/MassiveCraft/Factions) by Cayorion, Ulumulu1510, MarkehMe, and Brettflan.
