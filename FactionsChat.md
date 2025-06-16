@@ -1,6 +1,10 @@
 # FactionsChat
 
-Welcome to the FactionsChat Wiki! Below you will find useful instructions on how to setup/configure the FactionsChat Spigot/Paper plugin, as well as lists of commands and other useful resources that will help you successfully run FactionsChat on your Factions Minecraft server.
+Welcome to the FactionsChat Wiki! 
+
+FactionsChat is a Minecraft Spigot/Paper server plugin that integrates with Factions to provide advanced chat channels for faction-based servers.
+
+Below you will find useful instructions on how to setup/configure the FactionsChat plugin, as well as lists of commands and other useful resources that will help you successfully run FactionsChat on your Factions Minecraft server.
 
 ---
 
