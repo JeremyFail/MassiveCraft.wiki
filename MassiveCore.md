@@ -6,3 +6,7 @@ We may try to get rid of the need for MassiveCore in the future, as it's unlikel
 
 ## How do I install MassiveCore?
 There are no specific commands or configuration for MassiveCore itself, simply place it in your plugins directory with the actual plugin you're using, and that will allow it to use the MassiveCore library to function as it should.
+
+## Credits
+
+Continuation of [MassiveCore 3](https://github.com/magnusulf/MassiveCore) by Madus, which was a continuation of [MassiveCraft MassiveCore 2](https://github.com/MassiveCraft/MassiveCore) by Cayorion and Ulumulu1510.
