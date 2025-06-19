@@ -147,7 +147,7 @@ Here's a breakdown of what each of these settings does:
 
 - Make sure MassiveCore is installed and up to date.
 - Check permissions if players cannot create or use gates.
-- Ensure your frame and fill materials are allowed in the config.
+- Ensure you have the required number of frame blocks as setup in the config.
 
 For more help, open an issue on GitHub.
 
