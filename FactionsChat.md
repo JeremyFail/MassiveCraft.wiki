@@ -115,7 +115,7 @@ DiscordStaffChannel: '000000000000000000' # Replace with your Discord channel ID
 - **DiscordStaffChannel:**  
   If using DiscordSRV, set this to your Discord staff channel's ID to relay staff chat.
 
-After making changes, use `/factionschat reload` to apply them.
+After making changes, use `/f c reload` to apply them.
 
 For more details on formatting and color codes, see the [Minecraft Formatting Codes](https://minecraft.wiki/w/Formatting_codes) page in the Minecraft Wiki.
 
