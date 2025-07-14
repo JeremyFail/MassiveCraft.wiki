@@ -180,9 +180,7 @@ After making changes, use `/f c reload` to apply them.
 
 For more details on formatting and color codes, see the [Minecraft Formatting Codes](https://minecraft.wiki/w/Formatting_codes) page in the Minecraft Wiki.
 
----
-
-## Placeholders
+### Placeholders
 
 FactionsChat now supports placeholders to use in the chat format string! 
 
