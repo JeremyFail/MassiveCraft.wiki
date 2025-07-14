@@ -65,7 +65,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 
 All configuration is handled in the `config.yml` file generated in your plugin folder after first run. This file will also be updated with new values when the plugin is updated with new features.
 
-Below is an example configuration with explanations:
+### Example
 
 ```yaml
 ##############################################
@@ -142,7 +142,7 @@ TextColors:
 DiscordStaffChannel: '000000000000000000'
 ```
 
-### Configuration Options
+### Options Explanation
 
 - **ChatSettings:**  
   Controls various global chat-related settings
