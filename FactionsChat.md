@@ -10,11 +10,13 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 
 ## Features
 
+- Configurable chat formatting
 - Multiple chat channels: Ally, Truce, Faction, Enemy, Neutral, Local, Global, Staff, World
 - Channel-specific permissions
 - Quick messaging and channel switching
 - Customizable prefixes and colors
 - EssentialsX SocialSpy and DiscordSRV integration
+- PlaceholderAPI integration (chat formatting)
 - Per-player chat mode persistence
 - Configurable local chat range
 
@@ -39,7 +41,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 
 ## Permissions
 
-### Player Permissions
+### Channel Permissions
 
 | Permission Node | Description |
 |-----------------|-------------|
@@ -51,6 +53,16 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 | `factions.chat.local` | Use Local chat |
 | `factions.chat.global` | Use Global chat |
 | `factions.chat.world` | Use World chat |
+
+### Chat Permissions
+
+| Permission Node | Description |
+|-----------------|-------------|
+| `factions.chat.color` | Use color codes in chat (only works if config setting is also set) |
+| `factions.chat.format` | Use format codes in chat (only works if config setting is also set) |
+| `factions.chat.magic` | Use the magic format code in chat (only works if config setting is also set) |
+| `factions.chat.rgb` | Use RGB (hex) color codes in chat (only works if config setting is also set) |
+| `factions.chat.url` | Send URLs in chat (only works if config setting is also set) |
 
 ### Operator/Server Permissions
 
