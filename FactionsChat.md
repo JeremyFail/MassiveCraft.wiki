@@ -64,7 +64,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 | `factions.chat.rgb` | Use RGB (hex) color codes in chat (only works if config setting is also set) |
 | `factions.chat.url` | Send URLs in chat (only works if config setting is also set) |
 
-### Operator/Server Permissions
+### Operator/Admin Permissions
 
 | Permission Node | Description |
 |-----------------|-------------|
