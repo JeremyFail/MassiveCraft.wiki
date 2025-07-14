@@ -31,7 +31,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 | `/f c <channel>` | Switch your active chat channel | `/f c ally` |
 | `/f c <channel> <message>` | Send a one-off message to a channel (without switching to it) | `/f c truce Hello!` |
 
-### Operator/Server Commands
+### Operator/Admin Commands
 
 | Command | Description |
 |---------|-------------|
