@@ -93,13 +93,16 @@ version: 1
 
 #----------------- Chat Settings -----------------#
 # Chat-related settings not specific to any channel
+# https://github.com/JeremyFail/MassiveCraft/wiki/FactionsChat#configuration
 ChatSettings:
   # The chat format for all messages. Supports PlaceholderAPI placeholders if PAPI is installed.
-  # Also supports color codes (ampersand or section sign).
+  # Supports color codes (ampersand or section sign, including hex codes).
+  # Also supports modifiers such as |rp (right padding) or |lp (left padding), which 
+  # conditionally add right/left padding (a space) if the placeholder is not empty.
   #
-  # See the wiki for a list of built-in/supported tags and for more details:
-  # https://github.com/JeremyFail/MassiveCraft/wiki/FactionsChat#configuration
-  ChatFormat: '%factions_chat_prefix% &f<%rel_factions_relation_color%%factions_player_rankprefix%%factions_faction_name%&r%DISPLAYNAME%> %factions_chat_color%%MESSAGE%'
+  # See the wiki for a list of built-in/supported tags, list of modifiers, and for more details:
+  # https://github.com/JeremyFail/MassiveCraft/wiki/FactionsChat#placeholders
+  ChatFormat: '%factions_chat_prefix|rp%&r&f<%rel_factions_relation_color%%factions_player_rankprefix%%factions_faction_name|rp%&r%DISPLAYNAME%> %factions_chat_color%%MESSAGE%'
   # If true, allows color codes/formatting in chat messages (if players also have permission to use them)
   AllowColorCodes: true
   # If true, allows clickable links in chat messages (if players also have permission to send them)
@@ -117,15 +120,15 @@ ChatSettings:
 # Supports legacy color/format codes using the section sign (§)
 # NOTE: This prefix will not actually be used in the message text unless the %factions_chat_prefix% placeholder is used.
 ChatPrefixes:
-  Ally: '§e[<fcolor>ALLY§e]§r '
-  Truce: '§e[<fcolor>TRUCE§e]§r '
-  Faction: '§e[<fcolor>FACTION§e]§r '
-  Enemy: '§e[<fcolor>ENEMY§e]§r '
-  Neutral: '§e[<fcolor>NEUTRAL§e]§r '
-  Local: '§e[§rLOCAL§e]§r '
-  Global: '§e[§6GLOBAL§e]§r '
-  Staff: '§e[§4STAFF§e]§r '
-  World: '§e[§3WORLD§e]§r '
+  Ally: '§e[<fcolor>ALLY§e]§r'
+  Truce: '§e[<fcolor>TRUCE§e]§r'
+  Faction: '§e[<fcolor>FACTION§e]§r'
+  Enemy: '§e[<fcolor>ENEMY§e]§r'
+  Neutral: '§e[<fcolor>NEUTRAL§e]§r'
+  Local: '§e[§rLOCAL§e]§r'
+  Global: '§e[§6GLOBAL§e]§r'
+  Staff: '§e[§4STAFF§e]§r'
+  World: '§e[§3WORLD§e]§r'
 
 
 
@@ -215,7 +218,28 @@ We also have two special placeholders that are not part of PlaceholderAPI or par
 - `%DISPLAYNAME%` - The display name of the player
 - `%MESSAGE%` - The message the player sent
 
+#### Modifiers
 
+In addition to the placeholders themselves, we also support several conditional modifiers, which work both with external placeholder integrations and with our internal placeholders (with one exception - they do not work with the display name or message). These modifiers only apply if the placeholder it's attached to actually resolves to a value.
+
+For example, if you wanted to add a space to the right or left of a placeholder, but you only wanted to do that if the value that resolves for that placeholder actually contains text, you can add one of the padding placeholders listed below to do that. A common use-case for this is on the Faction name - the Faction name is blank if the player is not in a faction. So, if you wanted a space between the Faction name and some other text but you only want that space to be added **if** the player is in a Faction, you would want to use a modifier rather than a hard-coded space in your format.
+
+To add a modifier to a placeholder, use the pipe delimiter `|` right before the closing percent sign, followed by your modifier (or modifiers - you can use more than one!).
+
+**Example:**
+
+- `%factions_faction_name|rp%` - this will add right padding (a space) directly after the Faction name, but only if the Faction name is not blank (i.e. if the player is in a Faction).
+
+**Supported Modifiers:**
+
+| Modifier | Description |
+|-----------------|-------------|
+| `lp`     | Left Padding - adds a space to the left of the placeholder value |
+| `rp`     | Right Padding - adds a space to the right of the placeholder value |
+| `bp`     | Both Padding - adds a space to both the left and right of the placeholder value |
+| `trim`   | Removes any excess spaces from the beginning or end of the placeholder value |
+| `upper`  | Converts the placeholder value into all uppercase characters |
+| `lower`  | Converts the placeholder value into all lowercase characters |
 
 ---
 
