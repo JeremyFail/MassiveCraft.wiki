@@ -189,8 +189,11 @@ DiscordSRV:
   Set the color of the message text for each channel.
   Use Minecraft color codes (e.g., `§6` for gold) or `<fcolor>` for faction color.
 
-- **DiscordStaffChannel:**  
-  If using DiscordSRV, set this to your Discord staff channel's ID to relay staff chat.
+- **DiscordSRV:**  
+  Controls integration settings with DiscordSRV.
+
+  - **StaffChannel:**
+      If using DiscordSRV, set this to your Discord staff channel's ID to relay staff chat.
 
 After making changes, use `/f c reload` to apply them.
 
