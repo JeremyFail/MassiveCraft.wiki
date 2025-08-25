@@ -75,14 +75,15 @@ Usage of this tool can be restricted to the gate creator by using magma cream as
 
 #### Operator/Admin Permissions
 
-| Node                           | Description                       |
-|---------------------------------|-----------------------------------|
-| `creativegates.cg`             | Use base command                  |
-| `creativegates.cg.world`       | Use world management commands     |
-| `creativegates.cg.world.list`  | List gates in a world             |
-| `creativegates.cg.world.delete`| Delete all gates in a world       |
-| `creativegates.cg.version`     | See plugin version                |
-| `creativegates.cg.config`      | Edit configuration                |
+| Node                                  | Description                       |
+|---------------------------------------|-----------------------------------|
+| `creativegates.create.bypassdisabled` | Create a gate in worlds that have gate creation disabled |
+| `creativegates.cg`                    | Use base command                  |
+| `creativegates.cg.world`              | Use world management commands     |
+| `creativegates.cg.world.list`         | List gates in a world             |
+| `creativegates.cg.world.delete`       | Delete all gates in a world       |
+| `creativegates.cg.version`            | See plugin version                |
+| `creativegates.cg.config`             | Edit configuration                |
 
 ### Configuration
 
@@ -90,9 +91,9 @@ Usage of this tool can be restricted to the gate creator by using magma cream as
 
 CreativeGates can use either portal blocks or water blocks for portal content. You decide which to use in the configuration.
 
-For portal blocks to work without bugs you must open your `server.properties` and set `allow-nether=false`. This will disable the generation of the vanilla nether map and the vanilla nether portals. You can always add custom nether world(s) using a world manager plugin later on.
+While nether portal blocks do work, one issue that can occur is that if a player creates a nether portal that would normally exit near your gate, when entering the nether portal, they might exit through your CreativeGate instead of the regular nether portal. If you encounter issues while also using standard nether portals, you can always disable the nether through your `server.properties` and add a custom nether map through other map plugins, along with a warp command or public portal to allow players to access that world. Alternatively, you can also switch to use water for your portals instead which would prevent that issue.
 
-For water blocks to work you don’t need to do anything special. If you want the vanilla nether world and portals, you probably want to change to water portals in the config. Otherwise, players entering nether portals in the nether might exit through CreativeGates.
+For water blocks to work you don’t need to do anything special. If you want both the vanilla nether world and portals while also using CreativeGates though, you may want to consider changing to use water portals in the config.
 
 #### Supported Configuration Values
 
@@ -116,9 +117,8 @@ The config contains the following settings:
     "materialCreate": "CLOCK",
     "materialInspect": "BLAZE_POWDER",
     "materialSecret": "MAGMA_CREAM",
-    "materialMode": "BLAZE_ROD"
-    "permissionDefaultCreate": "TRUE",
-    "permissionDefaultUse": "TRUE"
+    "materialMode": "BLAZE_ROD",
+    "gateCreationDisabledWorlds": []
 }
 ```
 
@@ -140,6 +140,8 @@ Here's a breakdown of what each of these settings does:
 - `materialInspect`: The material used for the gate inspection tool.
 - `materialSecret`: The material used for the network secrecy tool.
 - `materialMode`: The material used for the gate enter/exit mode tool.
+- `gateCreationDisabledWorlds`: A comma-separated list of world names that do not allow creation of CreativeGates. This is used to limit CreativeGates creation to only specific worlds. 
+     - **Note**: Players with the `creativegates.create.bypassdisabled` permission will bypass this restriction and be able to create CreativeGates in the worlds listed in this setting.
 
 ---
 
