@@ -124,14 +124,14 @@ The config contains the following settings:
 
 Here's a breakdown of what each of these settings does:
 
-- `enabled`: If you set this to false the plugin will be disabled in this universe.
+- `enabled`: If you set this to false the plugin will be disabled.
 - `aliasesCg`: You can decide what you want the base command aliases to be here.
 - `teleportationSoundActive`: Should players hear a sound when teleporting through a CreativeGate?
 - `teleportationMessageActive`: Should players receive a message when teleporting through a CreativeGate?
 - `permissionDefaultCreate`: Should players get permission to create gates per default? Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
 - `permissionDefaultUse`: Should players get permission to use gates per default? Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
 - `pigmanPortalSpawnAllowed`: Should Zombified Piglins (previously known as Zombie Pigmen) be allowed to spawn from CreativeGates?
-- `usingWater`: CreativeGates use portal blocks for portals per default. Some people prefer portals made out of water.
+- `usingWater`: CreativeGates uses portal blocks for portals by default. Some people prefer portals made out of water.
 - `maxarea`: This defines the maximum gate content size. The flood fill algorithm stops running if no frame is found when the content has reached this size.
 - `blocksrequired`: The blocks required in the frame. Defaults to two emerald blocks.
 - `removingCreateToolName`: Is the name removed from the creation tool when creating a gate?
