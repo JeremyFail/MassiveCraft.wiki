@@ -13,7 +13,7 @@ Below you will find useful instructions on how to setup/configure the CreativeGa
 ### How to Create a Portal
 
 1. **Build a Frame:**  
-   - Make a rectangular frame (minimum 2x3, like a Nether portal) using any solid block.
+   - Make a rectangular frame using any solid block.
    - The frame can be any size and shape, as long as it is enclosed.
    - The frame must also contain two emerald blocks (this is configurable by server admins - contact your server administrator to find out the rules for the server you're playing on).
 
