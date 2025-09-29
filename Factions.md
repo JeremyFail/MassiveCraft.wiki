@@ -209,9 +209,13 @@ Below is a list of all permission nodes that must be assigned in order for a pla
 
 # Configuration
 
+Configuring Factions is **optional**. The default configuration works perfectly in most cases.
+
+Factions can be fully configured while your server is running! Just edit and save the configuration files. The modifications will automatically be detected and loaded into the server after a few seconds. You don’t need to run any command or restart the server for this to happen.
+
 ## Main
 
-You can modify the main configuration of factions. While you can modify the file directly, you can also use the `/f config` command in-game to modify these settings. This file is located at `/mstore/factions_mconf/instance.json`.
+While you can modify the main configuration file directly, you can also use the `/f config` command in-game to modify these settings. This file is located at `/mstore/factions_mconf/instance.json`.
 
 **NOTE**: Comments have been added to the below to explain the values in these files, but these comments should not be added to your actual configuration file as it will cause errors.
 ```javascript
