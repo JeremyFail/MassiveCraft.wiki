@@ -378,7 +378,7 @@ While you can modify the main configuration file directly, you can also use the 
   // Is it required for factions to have an inflated land/power ratio in order to have their 
   // land conquered by another faction? Set this to false to allow factions to invade each 
   // other without requiring them to have an inflated land/power ratio.
-  "claimingFromOthersMustBeInflated: true,
+  "claimingFromOthersMustBeInflated": true,
  
   // Is a minimum distance (measured in chunks) to other factions required?
   // 0 means the feature is disabled.
