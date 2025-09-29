@@ -205,8 +205,6 @@ Below is a list of all permission nodes that must be assigned in order for a pla
         * `factions.powerboost.player.take`: take player powerboost
 * `factions.setpower`: set a faction or player's power
 
----
-
 # Configuration
 
 Configuring Factions is **optional**. The default configuration works perfectly in most cases.
@@ -1136,8 +1134,6 @@ You can change the defaults of faction permissions. These configuration files ar
 }
 ```
 
----
-
 # Supported Integrations
 
 Factions supports several integrations with external plugins. Additionally, plugins can integrate directly with Factions using the Factions and MassiveCore API. If you are a developer and want more details on integrating Factions with your plugin, see the developer integration guide. Integrations built directly into Factions include:
@@ -1194,8 +1190,6 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 Factions supports WorldGuard by preventing claims in WorldGuard regions - unless the claiming player is in admin override mode, or has the `factions.allowregionclaim.{regionId}` permission (with the region ID they are allowed to claim in).
 
 The WorldGuard integration can be enabled or disabled in the main config.
-
----
 
 # Credits
 
