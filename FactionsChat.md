@@ -1,5 +1,3 @@
-# FactionsChat
-
 Welcome to the FactionsChat Wiki! 
 
 FactionsChat is a Minecraft Spigot/Paper server plugin that integrates with Factions to provide advanced chat channels and formatting for faction-based servers.
@@ -8,7 +6,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 
 ---
 
-## Features
+# Features
 
 - Configurable chat formatting
 - Multiple chat channels: Ally, Truce, Faction, Enemy, Neutral, Local, Global, Staff, World
@@ -22,16 +20,16 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 
 ---
 
-## Commands
+# Commands
 
-### Player Commands
+## Player Commands
 
 | Command | Description | Example |
 |---------|-------------|---------|
 | `/f c <channel>` | Switch your active chat channel | `/f c ally` |
 | `/f c <channel> <message>` | Send a one-off message to a channel (without switching to it) | `/f c truce Hello!` |
 
-### Operator/Admin Commands
+## Operator/Admin Commands
 
 | Command | Description |
 |---------|-------------|
@@ -39,9 +37,9 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 
 ---
 
-## Permissions
+# Permissions
 
-### Channel Permissions
+## Channel Permissions
 
 | Permission Node | Description |
 |-----------------|-------------|
@@ -54,7 +52,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 | `factions.chat.global` | Use Global chat |
 | `factions.chat.world` | Use World chat |
 
-### Chat Permissions
+## Chat Permissions
 
 | Permission Node | Description |
 |-----------------|-------------|
@@ -64,7 +62,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 | `factions.chat.rgb` | Use RGB (hex) color codes in chat (only works if config setting is also set) |
 | `factions.chat.url` | Send URLs in chat (only works if config setting is also set) |
 
-### Operator/Admin Permissions
+## Operator/Admin Permissions
 
 | Permission Node | Description |
 |-----------------|-------------|
@@ -73,11 +71,11 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 
 ---
 
-## Configuration
+# Configuration
 
 All configuration is handled in the `config.yml` file generated in your plugin folder after first run. This file will also be updated with new values when the plugin is updated with new features.
 
-### Example
+## Example
 
 ```yaml
 ##############################################
@@ -158,7 +156,7 @@ DiscordSRV:
   StaffChannel: '000000000000000000'
 ```
 
-### Options Explanation
+## Options Explanation
 
 - **ChatSettings:**  
   Controls various global chat-related settings
@@ -199,7 +197,7 @@ After making changes, use `/f c reload` to apply them.
 
 For more details on formatting and color codes, see the [Minecraft Formatting Codes](https://minecraft.wiki/w/Formatting_codes) page in the Minecraft Wiki.
 
-### Placeholders
+## Placeholders
 
 FactionsChat now supports placeholders to use in the chat format string! 
 
@@ -222,7 +220,7 @@ We also have two special placeholders that are not part of PlaceholderAPI or par
 - `%DISPLAYNAME%` - The display name of the player
 - `%MESSAGE%` - The message the player sent
 
-#### Modifiers
+### Modifiers
 
 In addition to the placeholders themselves, we also support several conditional modifiers, which work both with external placeholder integrations and with our internal placeholders (with one exception - they do not work with the display name or message). These modifiers only apply if the placeholder it's attached to actually resolves to a value.
 
@@ -247,7 +245,7 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 
 ---
 
-## Supported Integrations
+# Supported Integrations
 
 - **EssentialsX:** SocialSpy support for monitoring private channels
 - **DiscordSRV:** Optional relay for staff chat to Discord
@@ -255,7 +253,7 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 
 ---
 
-## Requirements
+# Requirements
 
 - MassiveCore
 - Factions
@@ -265,7 +263,7 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 
 ---
 
-## Troubleshooting
+# Troubleshooting
 
 - Ensure all dependencies are installed and up to date.
 - Use `/f c reload` after editing `config.yml`.
@@ -273,6 +271,6 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 
 ---
 
-## Credits
+# Credits
 
 Based on [Factions3Chat by eirikh1996](https://github.com/eirikh1996/Factions3Chat), rewritten and extended in Java.
