@@ -217,7 +217,7 @@ If you have PlaceholderAPI installed, FactionsChat will run all placeholders thr
 - `%factions_chat_prefix%` - The chat prefix of the current chat mode (as defined in the FactionsChat `config.yml` file)
 - `%factions_chat_color%` - The chat color of the current chat mode (as defined in the FactionsChat `config.yml` file)
 
-We also have two special placeholders that are not part of PlaceholderAPI or part of the built-in placeholders. These are used to refer to the player's displayname and the message they are sending. They work with both PlaceholderAPI and the built-in placeholders.
+We also have two special placeholders that are not part of PlaceholderAPI or part of the built-in placeholders. These are used to refer to the player's displayname and the message they are sending. Although they cannot be used by other plugins, they will work in the chat format string regardless of if you have PlaceholderAPI installed or not.
 
 - `%DISPLAYNAME%` - The display name of the player
 - `%MESSAGE%` - The message the player sent
