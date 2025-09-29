@@ -209,6 +209,836 @@ Below is a list of all permission nodes that must be assigned in order for a pla
 
 # Configuration
 
+## Main
+
+You can modify the main configuration of factions. While you can modify the file directly, you can also use the `/f config` command in-game to modify these settings. This file is located at `/mstore/factions_mconf/instance.json`.
+
+**NOTE**: Comments have been added to the below to explain the values in these files, but these comments should not be added to your actual configuration file as it will cause errors.
+```javascript
+{
+  // -------------------------------------------- //
+  // COMMAND ALIASES
+  // -------------------------------------------- //
+ 
+  // Don't you want "f" as the base command alias? Simply change it here.
+  "aliasesF": [
+    "f"
+  ],
+ 
+  // -------------------------------------------- //
+  // WORLDS FEATURE ENABLED
+  // -------------------------------------------- //
+ 
+  // Use this blacklist/whitelist system to toggle features on a per world basis.
+  // Do you only want claiming enabled on the one map called "Hurr"?
+  // In such case set standard to false and add "Hurr" as an exeption to worldsClaimingEnabled.
+  "worldsClaimingEnabled": {
+    "standard": true,
+    "exceptions": []
+  },
+  "worldsPowerLossEnabled": {
+    "standard": true,
+    "exceptions": []
+  },
+  "worldsPowerGainEnabled": {
+    "standard": true,
+    "exceptions": []
+  },
+  "worldsPvpRulesEnabled": {
+    "standard": true,
+    "exceptions": []
+  },
+ 
+  // -------------------------------------------- //
+  // DERPY OVERRIDES
+  // -------------------------------------------- //
+ 
+  // Add player names here who should bypass all protections.
+  // Should /not/ be used for admins. There is "/f admin" for that.
+  // This is for other plugins/mods that use a fake player to take actions, which shouldn't be subject to our protections.
+  "playersWhoBypassAllProtection": [],
+ 
+  // -------------------------------------------- //
+  // REMOVE DATA
+  // -------------------------------------------- //
+ 
+  // Should players be kicked from their faction and their data erased when banned?
+  "removePlayerWhenBanned": true,
+ 
+  // After how many milliseconds should players be automatically kicked from their faction?
+  "cleanInactivityToleranceMillis": 864000000, // 10 days
+  "cleanInactivityToleranceMillisPlayerAgeToBonus": {
+    "1209600000": 864000000 // +10 days after 2 weeks
+  },
+  "cleanInactivityToleranceMillisFactionAgeToBonus": {
+    "2419200000": 864000000, // +10 days after 4 weeks
+    "1209600000": 432000000 // +5 days after 2 weeks
+  },
+ 
+  // -------------------------------------------- //
+  // DEFAULTS
+  // -------------------------------------------- //
+ 
+  // Which faction should new players be followers of?
+  // "none" means Wilderness. Remember to specify the id, like "3defeec7-b3b1-48d9-82bb-2a8903df24e3" and not the name.
+  "defaultPlayerFactionId": "none",
+ 
+  // What power should the player start with?
+  "defaultPlayerPower": 0.0,
+ 
+  // -------------------------------------------- //
+  // MOTD
+  // -------------------------------------------- //
+ 
+  // During which event priority should the faction message of the day be displayed?
+  // Choose between: LOWEST, LOW, NORMAL, HIGH, HIGHEST and MONITOR.
+  // This setting only matters if "motdDelayTicks" is set to -1
+  "motdPriority": "NORMAL",
+ 
+  // How many ticks should we delay the faction message of the day with?
+  // -1 means we don't delay at all. We display it at once.
+  // 0 means it's deferred to the upcomming server tick.
+  // 5 means we delay it yet another 5 ticks.
+  "motdDelayTicks": -1,
+ 
+  // -------------------------------------------- //
+  // POWER
+  // -------------------------------------------- //
+ 
+  // What is the maximum player power?
+  "powerMax": 10.0,
+ 
+  // What is the minimum player power?
+  // NOTE: Negative minimum values is possible.
+  "powerMin": 0.0,
+ 
+  // How much power should be regained per hour online on the server?
+  "powerPerHour": 2.0,
+ 
+  // How much power should be lost on death?
+  "powerPerDeath": -2.0,
+ 
+  // Can players with negative power leave their faction?
+  // NOTE: This only makes sense to set to false if your "powerMin" setting is negative.
+  "canLeaveWithNegativePower": true,
+ 
+  // -------------------------------------------- //
+  // CORE
+  // -------------------------------------------- //
+ 
+  // Is there a maximum amount of members per faction?
+  // 0 means there is not. If you set it to 100 then there can at most be 100 members per faction.
+  "factionMemberLimit": 0,
+ 
+  // Is there a maximum faction power cap?
+  // 0 means there is not. Set it to a positive value in case you wan't to use this feature.
+  "factionPowerMax": 0.0,
+ 
+  // Limit the length of faction names here.
+  "factionNameLengthMin": 3,
+  "factionNameLengthMax": 16,
+ 
+  // -------------------------------------------- //
+  // SET LIMITS
+  // -------------------------------------------- //
+ 
+  // When using radius setting of faction territory, what is the maximum radius allowed?
+  "setRadiusMax": 30,
+ 
+  // When using fill setting of faction territory, what is the maximum chunk count allowed?
+  "setFillMax": 1000,
+ 
+  // -------------------------------------------- //
+  // CLAIMS
+  // -------------------------------------------- //
+ 
+  // Must claims be connected to each other?
+  // If you set this to false you will allow factions to claim more than one base per world map.
+  // That would makes outposts possible but also potentially ugly weird claims messing up your Dynmap and ingame experiance.
+  "claimsMustBeConnected": true,
+
+  // Must claims be connected to each other enforced strictly?
+  // If enabled, a check is also made upon unclaiming to ensure players can't split a base by unclaiming land.
+  "claimsMustBeConnectedStrict": false,
+ 
+  // Would you like to allow unconnected claims when conquering land from another faction?
+  // Setting this to true would allow taking over someone elses base even if claims normally have to be connected.
+  // Note that even without this you can pillage/unclaim another factions territory in war.
+  // You just won't be able to take the land as your own.
+  "claimsCanBeUnconnectedIfOwnedByOtherFaction": false,
+ 
+  // Is claiming from other factions even allowed?
+  // Set this to false to disable territorial warfare altogether.
+  "claimingFromOthersAllowed": true,
+
+  // Is it required for factions to have an inflated land/power ratio in order to have their 
+  // land conquered by another faction? Set this to false to allow factions to invade each 
+  // other without requiring them to have an inflated land/power ratio.
+  "claimingFromOthersMustBeInflated: true,
+ 
+  // Is a minimum distance (measured in chunks) to other factions required?
+  // 0 means the feature is disabled.
+  // Set the feature to 10 and there must be 10 chunks of wilderness between factions.
+  // Factions may optionally allow their allies to bypass this limit by configuring their faction permissions ingame themselves.
+  "claimMinimumChunksDistanceToOthers": 0,
+ 
+  // Do you need a minimum amount of faction members to claim land?
+  // 1 means just the faction leader alone is enough.
+  "claimsRequireMinFactionMembers": 1,
+ 
+  // Is there a maximum limit to chunks claimed?
+  // 0 means there isn't.
+  "claimedLandsMax": 0,
+
+  // The max amount of worlds in which a player can have claims in. Set to -1 to disable.
+  "claimedWorldsMax": -1,
+
+  // -------------------------------------------- //
+  // PROTECTION
+  // -------------------------------------------- //
+
+  // Protects the faction land from liquid flow through the denying of MPerm build
+  "protectionLiquidFlowEnabled": true,
+
+  // Protects the faction land from piston extending/retracting
+  // through the denying of MPerm build
+  "handlePistonProtectionThroughDenyBuild": true,
+ 
+  // -------------------------------------------- //
+  // HOMES
+  // -------------------------------------------- //
+ 
+  // Is the warps feature enabled?
+  // If you set this to false players can't set warps or teleport to a warp.
+  "warpsEnabled": true,
+  
+  // How many warps can they have?
+  "warpsMax": 1,
+ 
+  // Must warps be located inside the faction's territory?
+  // It's usually a wise idea keeping this true.
+  // Otherwise players can set their warps inside enemy territory.
+  "warpsMustBeInClaimedTerritory": true,
+
+  // And what faction warp should be used when a player types /f home
+  "warpsHomeName": "home",
+
+  // These options can be used to limit rights to warp under different circumstances.
+  "warpsTeleportAllowedFromEnemyTerritory": true,
+  "warpsTeleportAllowedFromDifferentWorld": true,
+  "warpsTeleportAllowedEnemyDistance": 32.0,
+  "warpsTeleportIgnoreEnemiesIfInOwnTerritory": true,
+  
+  // Should players teleport to faction warp on death?
+  // Set this to true to override the default respawn location.
+  "warpsTeleportToOnDeathActive": false,
+ 
+  // And what faction warp should it be? It must have a specific name.
+  "warpsTeleportToOnDeathName": "home",
+  
+  // This value can be used to tweak compatibility with other plugins altering the respawn location.
+  // Choose between: LOWEST, LOW, NORMAL, HIGH and HIGHEST.
+  "warpsTeleportToOnDeathPriority": "NORMAL",
+ 
+  // -------------------------------------------- //
+  // TERRITORY INFO
+  // -------------------------------------------- //
+  
+  "territoryInfoTitlesDefault": true,
+  "territoryInfoTitlesMain": "{relcolor}{name}",
+  "territoryInfoTitlesSub": "<i>{desc}",
+  "territoryInfoTitlesTicksIn": 5,
+  "territoryInfoTitlesTicksStay": 60,
+  "territoryInfoTitleTicksOut": 5,
+  "territoryInfoChat": "<i> ~ {relcolor}{name} <i>{desc}",
+  "territoryAccessShowMessage": true,
+
+  // -------------------------------------------- //
+  // SEE CHUNK PARTICLE
+  // -------------------------------------------- //
+
+  // The particle effect used when seeing a chunk.
+  // This should correspond to a valid Particle value.
+  // For visual reference --> https://minecraft.wiki/w/Particles_(Java_Edition)
+  // Actual valid values  --> https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html
+  "seeChunkParticle": "HAPPY_VILLAGER",
+
+  // The speed of the spawned particles.
+  "seeChunkParticleSpeed": 0.0,
+
+  // The number of particles to spawn when seeing a chunk.
+  "seeChunkParticleAmount": 10,
+
+  // -------------------------------------------- //
+  // ASSORTED
+  // -------------------------------------------- //
+ 
+  // Set this to true if want to block the promotion of new leaders for permanent factions.
+  // I don't really understand the user case for this option.
+  "permanentFactionsDisableLeaderPromotion": false,
+ 
+  // How much health damage should a player take upon placing or breaking a block in a "pain build" territory?
+  // 2.0 means one heart.
+  "actionDeniedPainAmount": 2.0,
+ 
+  // If you set this option to true then factionless players cant partake in PVP.
+  // It works in both directions. Meaning you must join a faction to hurt players and get hurt by players.
+  "disablePVPForFactionlessPlayers": false,
+ 
+  // Set this option to true to create an exception to the rule above.
+  // Players inside their own faction territory can then hurt facitonless players.
+  // This way you may "evict" factionless trolls messing around in your home base.
+  "enablePVPAgainstFactionlessInAttackersLand": false,
+ 
+  // Inside your own faction territory you take less damage.
+  // 0.1 means that you take 10% less damage at home.
+  "territoryShieldFactor": 0.1,
+
+  // Make faction disbanding a confirmation thing
+  "requireConfirmationForFactionDisbanding": true,
+
+  // At what speed can players fly with /f fly?
+  "flySpeed": 0.1,
+
+  // Will flying be disabled on pvp?
+  "flyDisableOnPvp": false,
+ 
+  // -------------------------------------------- //
+  // DENY COMMANDS
+  // -------------------------------------------- //
+ 
+  // A list of commands to block for members of permanent factions.
+  "denyCommandsPermanentFactionMember": [],
+ 
+  // Lists of commands to deny depending on your relation to the current faction territory.
+  // You may for example not type /home (might be the plugin Essentials) in the territory of your enemies.
+  "denyCommandsTerritoryRelation": {
+    "ENEMY": [
+      "home",
+      "homes",
+      "sethome",
+      "createhome",
+      "tpahere",
+      "tpaccept",
+      "tpyes",
+      "tpa",
+      "call",
+      "tpask",
+      "warp",
+      "warps",
+      "spawn",
+      "ehome",
+      "ehomes",
+      "esethome",
+      "ecreatehome",
+      "etpahere",
+      "etpaccept",
+      "etpyes",
+      "etpa",
+      "ecall",
+      "etpask",
+      "ewarp",
+      "ewarps",
+      "espawn",
+      "essentials:home",
+      "essentials:homes",
+      "essentials:sethome",
+      "essentials:createhome",
+      "essentials:tpahere",
+      "essentials:tpaccept",
+      "essentials:tpyes",
+      "essentials:tpa",
+      "essentials:call",
+      "essentials:tpask",
+      "essentials:warp",
+      "essentials:warps",
+      "essentials:spawn",
+      "wtp",
+      "uspawn",
+      "utp",
+      "mspawn",
+      "mtp",
+      "fspawn",
+      "ftp",
+      "jspawn",
+      "jtp"
+    ],
+    "NEUTRAL": [],
+    "TRUCE": [],
+    "ALLY": [],
+    "MEMBER": []
+  },
+
+  // The distance for denying the following commands. Set to -1 to disable.
+  "denyCommandsDistance": -1,
+
+  // Lists of commands to deny depending on your relation to a nearby enemy in the above distance.
+  "denyCommandsDistanceRelation": {
+    "ENEMY": [
+      "home"
+    ],
+    "NEUTRAL": [],
+    "TRUCE": [],
+    "ALLY": [],
+    "FACTION": []
+  },
+  
+  // Allow bypassing the above setting when in these territories.
+  "denyCommandsDistanceBypassIn": [
+    "ALLY",
+    "FACTION"
+  ],
+
+  // -------------------------------------------- //
+  // COLORS
+  // -------------------------------------------- //
+ 
+  // Here you can alter the colors tied to certain faction relations and settings.
+  // You probably don't want to edit these to much.
+  // Doing so might confuse players that are used to Factions.
+ 
+  "colorMember": "GREEN",
+  "colorAlly": "DARK_PURPLE",
+  "colorTruce": "LIGHT_PURPLE",
+  "colorNeutral": "WHITE",
+  "colorEnemy": "RED",
+ 
+  // This one is for example applied to SafeZone since that faction has the pvp flag set to false.
+  "colorNoPVP": "GOLD",
+ 
+  // This one is for example applied to WarZone since that faction has the friendly fire flag set to true.
+  "colorFriendlyFire": "DARK_RED",
+ 
+  // -------------------------------------------- //
+  // EXPLOITS
+  // -------------------------------------------- //
+
+  // Disabling of these is not recommended!
+ 
+  // Should we attempt to block nether portal traps that prevent players from running commands?
+  "handleNetherPortalTrap": true,
+
+  // Should we attempt to block a certain kind of obsidian generator exploit?
+  "handleExploitObsidianGenerators": true,
+ 
+  // Should we attempt to block a certain ender pearl clipping exploit?
+  "handleExploitEnderPearlClipping": true,
+
+  // Should we attempt to block ender pearl exploits at the world border?
+  "handleExploitEnderPearlWorldBorder": true,
+
+  // Should we attempt to block ender pearls during block breaking?
+  "handleExploitEnderPearlBlockBreak": true,
+  
+  // Cooldown (milliseconds) for the above block break exploit.
+  "enderPearlBlockBreakCooldownMillis": 1000,
+ 
+  // -------------------------------------------- //
+  // UNSTUCK
+  // -------------------------------------------- //
+  
+  // The number of seconds players must wait to teleport using the /f unstuck command
+  "unstuckSeconds": 30,
+
+  // The radius of chunks players are allowed to teleport using the /f unstuck command
+  "unstuckChunkRadius": 10,
+
+  // -------------------------------------------- //
+  // ENDER PEARL AND CHORUS FRUIT
+  // -------------------------------------------- //
+
+  // Here you can enable or disable ender pearl or chorus fruit usage
+  "allowEnderPearlInEnemyTerritory": true,
+  "allowEnderPearlInWildernessTerritory": true,
+  "allowEnderPearlInOwnTerritory": true,
+  "allowEnderPearlInOtherTerritory": true,
+  
+  "allowChorusFruitInEnemyTerritory": true,
+  "allowChorusFruitInWildernessTerritory": true,
+  "allowChorusFruitInOwnTerritory": true,
+  "allowChorusFruitInOtherTerritory": true,
+
+  // -------------------------------------------- //
+  // LOGGING
+  // -------------------------------------------- //
+ 
+  // Here you can disable logging of certain events to the server console.
+ 
+  "logFactionCreate": true,
+  "logFactionDisband": true,
+  "logFactionJoin": true,
+  "logFactionKick": true,
+  "logFactionLeave": true,
+  "logLandClaims": true,
+  "logMoneyTransactions": true,
+
+  // -------------------------------------------- //
+  // TAX
+  // -------------------------------------------- //
+
+  // Should the tax system be enabled?
+  "taxEnabled": false,
+
+  // How much can you tax a player?
+  "taxPlayerMinimum": -10,
+  "taxPlayerMaximum": 10,
+
+  // When is a player inactive?
+  "taxInactiveDays": 3,
+
+  // When the last run time was (in unix time)
+  // 0 means never
+  "taxTaskLastMillis": 0,
+
+  // Tax run when?
+  // 0 means at midnight UTC it can be offset by a certain millis
+  "taxTaskInvocationOffsetMillis": 0,
+
+  // How often should the task be run?
+  "taxTaskPeriodMillis": 86400000,
+
+  // -------------------------------------------- //
+  // RANKS
+  // -------------------------------------------- //
+
+  "defaultRanks": [
+    {
+      "name": "Leader",
+      "priority": 400,
+      "prefix": "**"
+    },
+    {
+      "name": "Officer",
+      "priority": 300,
+      "prefix": "*"
+    },
+    {
+      "name": "Member",
+      "priority": 200,
+      "prefix": "+"
+    },
+    {
+      "name": "Recruit",
+      "priority": 100,
+      "prefix": "-"
+    }
+  ],
+
+  // -------------------------------------------- //
+  // PERMISSIONS
+  // -------------------------------------------- //
+  
+  // Default rank permissions
+  "perm2default": {
+    "build": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER"
+    ],
+    "painbuild": [],
+    "door": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER",
+      "RECRUIT",
+      "ALLY"
+    ],
+    "button": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER",
+      "RECRUIT",
+      "ALLY"
+    ],
+    "lever": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER",
+      "RECRUIT",
+      "ALLY"
+    ],
+    "container": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER"
+    ],
+    "name": [
+      "LEADER"
+    ],
+    "desc": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "motd": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "invite": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "kick": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "rank": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "title": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "warp": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER",
+      "RECRUIT",
+      "ALLY"
+    ],
+    "setwarp": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "deposit": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER",
+      "RECRUIT",
+      "ALLY",
+      "TRUCE",
+      "NEUTRAL",
+      "ENEMY"
+    ],
+    "withdraw": [
+      "LEADER"
+    ],
+    "territory": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "access": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "VOTE": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER",
+      "RECRUIT"
+    ],
+    "createvote": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "claimnear": [
+      "LEADER",
+      "OFFICER",
+      "MEMBER",
+      "RECRUIT",
+      "ALLY"
+    ],
+    "tax": [
+      "LEADER"
+    ],
+    "rel": [
+      "LEADER",
+      "OFFICER"
+    ],
+    "disband": [
+      "LEADER"
+    ],
+    "flags": [
+      "LEADER"
+    ],
+    "perms": [
+      "LEADER"
+    ],
+    "status": [
+      "LEADER",
+      "OFFICER"
+    ]
+  },
+ 
+  // -------------------------------------------- //
+  // ENUMERATIONS
+  // -------------------------------------------- //
+ 
+  // These values are fine for most standard bukkit/spigot servers.
+  // If you however are using mods that add new item/block types you might want to add them here.
+  // This way they can be protected in Faction territory.
+ 
+  "materialsEditOnInteract": [],
+  "materialsEditTools": [],
+  "materialsDoor": [],
+  "materialsContainer": [],
+  "materialsButton": [],
+  "materialsPressurePlate": [],
+  "materialsWindChargeBreakable": [],
+  "materialsVehicle": [],
+  "materialsNarrowBlocksFences": [],
+  "materialsNarrowBlocksPanes": [],
+  "entityTypesEditOnInteract": [],
+  "entityTypesEditOnDamage": [],
+  "entityTypesContainer": [],
+  "entityTypesBoats": [],
+  "entityTypesMonsters": [],
+  "entityTypesAnimals": [],
+  
+  // -------------------------------------------- //
+  // INTEGRATION: LWC
+  // -------------------------------------------- //
+ 
+  // Do you need faction build rights in the territory to create an LWC protection there?
+  "lwcMustHaveBuildRightsToCreate": true,
+ 
+  // The config option above does not handle situations where a player creates an LWC protection in Faction territory and then leaves the faction.
+  // The player would then have an LWC protection in a territory where they can not build.
+  // Set this config option to true to enable an automatic removal feature.
+  // LWC protections that couldn't be created will be removed on an attempt to open them by any player.
+  "lwcRemoveIfNoBuildRights": false,
+ 
+  // WARN: Experimental and semi buggy.
+  // If you change this to true: alien LWC protections will be removed upon using /f set.
+  "lwcRemoveOnChange": {
+    "BUY": false, // when claiming from wilderness
+    "SELL": false, // when selling back to wilderness
+    "CONQUER": false, // when claiming from another player faction
+    "PILLAGE": false // when unclaiming (to wilderness) from another player faction
+  },
+
+  // -------------------------------------------- //
+  // INTEGRATION: WorldGuard
+  // -------------------------------------------- //
+
+  // Global WorldGuard Integration Switch
+  "worldguardCheckEnabled": false,
+
+  // Enable the WorldGuard check per-world 
+  // Specify which worlds the WorldGuard Check can be used in
+  "worldguardCheckWorldsEnabled": {
+    "standard": true,
+    "exceptions": []
+  },
+ 
+  // -------------------------------------------- //
+  // INTEGRATION: ECONOMY
+  // -------------------------------------------- //
+ 
+  // Should economy features be enabled?
+  // This requires that you have the external plugin called "Vault" installed.
+  "econEnabled": true,
+ 
+  // When paying a cost you may specify an account that should receive the money here.
+  // Per default "" the money is just destroyed.
+  "econUniverseAccount": "",
+ 
+  // What is the price per chunk when using /f set?
+  "econChunkCost": {
+    "BUY": 1.0, // when claiming from wilderness
+    "SELL": 0.0, // when selling back to wilderness
+    "CONQUER": 0.0, // when claiming from another player faction
+    "PILLAGE": 0.0 // when unclaiming (to wilderness) from another player faction
+  },
+ 
+  // What is the price to create a faction?
+  "econCostCreate": 100.0,
+ 
+  // And so on and so forth ... you get the idea.
+  "econCostWarpAdd": 0.0,
+  "econCostWarpRemove": 0.0,
+  "econCostJoin": 0.0,
+  "econCostLeave": 0.0,
+  "econCostKick": 0.0,
+  "econCostInvite": 0.0,
+  "econCostDeinvite": 0.0,
+  "econCostWarpGo": 0.0,
+  "econCostName": 0.0,
+  "econCostDescription": 0.0,
+  "econCostTitle": 0.0,
+  "econCostFlag": 0.0,
+  "econRelCost": {
+    "ENEMY": 0.0,
+    "ALLY": 0.0,
+    "TRUCE": 0.0,
+    "NEUTRAL": 0.0
+  },
+ 
+  // Should the faction bank system be enabled?
+  // This enables the command /f money.
+  "bankEnabled": true,
+ 
+  // What costs should the faciton bank take care of?
+  // If you set this to false the player executing the command will pay instead.
+  "bankFactionPaysCosts": true,
+
+  // -------------------------------------------- //
+  // INTEGRATION: DYNMAP
+  // -------------------------------------------- //
+
+  // Should the dynmap intagration be used?
+  "dynmapEnabled": true,
+
+  // Should the dynmap updates be logged to console output?
+  "dynmapLogTimeSpent": false,
+
+  // Name of the Factions layer
+  "dynmapLayerName": "Factions",
+  
+  // Should the layer be visible per default
+  "dynmapLayerHiddenByDefault": false,
+
+  // Ordering priority in layer menu (low goes before high - default is 0)
+  "dynmapLayerPriority": 2,
+  
+  // (optional) set minimum zoom level before layer is visible (0 = defalt, always visible)
+  "dynmapLayerMinimumZoom": 0,
+
+  // Format for popup - substitute values for macros
+  "dynmapFactionDescription": "<div class=\"infowindow\">\n<span style=\"font-weight: bold; font-size: 150%;\">%name%</span></br>\n<span style=\"font-style: italic; font-size: 110%;\">%description%</span></br>\n</br>\n<span style=\"font-weight: bold;\">Leader:</span> %players.leader%</br>\n<span style=\"font-weight: bold;\">Members:</span> %players%</br>\n</br>\n<span style=\"font-weight: bold;\">Age:</span> %age%</br>\n<span style=\"font-weight: bold;\">Bank:</span> %money%</br>\n</br>\n<span style=\"font-weight: bold;\">Flags:</span></br>\n%flags.table3%\n</div>",
+  
+  // Enable the %money% macro. Only do this if you know your economy manager is thread safe.
+  "dynmapShowMoneyInDescription": false,
+
+  // Optional setting to limit which regions to show.
+  // If empty all regions are shown.
+  // Specify Faction either by name or UUID.
+  // To show all regions on a given world, add 'world:<worldname>' to the list.
+  "dynmapVisibleFactions": [],
+
+  // Optional setting to hide specific Factions.
+  // Specify Faction either by name or UUID.
+  // To hide all regions on a given world, add 'world:<worldname>' to the list.
+  "dynmapHiddenFactions": [],
+
+  // Default Faction styles
+  "dynmapDefaultStyle": {
+    "lineColor": "#00FF00",
+    "lineOpacity": 0.8,
+    "lineWeight": 3,
+    "fillColor": "#00FF00",
+    "fillOpacity": 0.35,
+    "homeMarker": "greenflag",
+    "boost": false
+  },
+
+  // Optional per Faction style overrides. Any defined replace those in dynmapDefaultStyle.
+  // Specify Faction either by name or UUID.
+  "dynmapFactionStyles": {
+    "SafeZone": {
+      "lineColor": "#FF00FF",
+      "fillColor": "#FF00FF",
+      "boost": false
+    },
+    "WarZone": {
+      "lineColor": "#FF0000",
+      "fillColor": "#FF0000",
+      "boost": false
+    }
+  }
+}
+```
+
 
 ## Flags
 
