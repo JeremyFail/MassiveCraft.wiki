@@ -209,12 +209,53 @@ Below is a list of all permission nodes that must be assigned in order for a pla
 
 ---
 
+## Placeholders
+
+Factions supports placeholders for use with other plugins via PlaceholderAPI. The following placeholders exist:
+
+- `%factions_faction_name%` - The name of the faction the player is in (will be blank if they are not in a faction)
+- `%factions_faction_nameforce%` - the name of the faction the player is in (even if they are not in a faction)
+- `%factions_player_rank%` - The name of the rank the player holds (will be blank if they are not in a faction)
+- `%factions_player_rankforce%` - The name of the rank the player holds (even if they are not in a faction)
+- `%factions_player_rankprefix%` - The prefix of the rank the player holds (will be blank if they are not in a faction)
+- `%factions_player_rankprefixforce%` - The prefix of the rank the player holds (even if they are not in a faction)
+- `%factions_player_title%` - The title the player currently holds
+- `%rel_factions_relation%` - The relationship name of the player compared to another player (example: if a player is an ally, will display the word "Ally")
+- `%rel_factions_relation_color%` - The relationship color of the player compared to another player (example: if a player is an ally, will use the configured ally color from the Factions configuration)
+
+### Modifiers
+
+In addition to the placeholders themselves, we also support several conditional modifiers. These modifiers only apply if the placeholder it's attached to actually resolves to a value.
+
+For example, if you wanted to add a space to the right or left of a placeholder, but you only wanted to do that if the value that resolves for that placeholder actually contains text, you can add one of the padding placeholders listed below to do that. A common use-case for this is on the Faction name - the Faction name is blank if the player is not in a faction. So, if you wanted a space between the Faction name and some other text but you only want that space to be added **if** the player is in a Faction, you would want to use a modifier rather than a hard-coded space in your format.
+
+To add a modifier to a placeholder, use the pipe delimiter `|` right before the closing percent sign, followed by your modifier (or modifiers - you can use more than one!).
+
+**Example:**
+
+- `%factions_faction_name|rp%` - this will add right padding (a space) directly after the Faction name, but only if the Faction name is not blank (i.e. if the player is in a Faction).
+
+**Supported Modifiers:**
+
+| Modifier | Description |
+|-----------------|-------------|
+| `lp`     | Left Padding - adds a space to the left of the placeholder value |
+| `rp`     | Right Padding - adds a space to the right of the placeholder value |
+| `bp`     | Both Padding - adds a space to both the left and right of the placeholder value |
+| `trim`   | Removes any excess spaces from the beginning or end of the placeholder value |
+| `upper`  | Converts the placeholder value into all uppercase characters |
+| `lower`  | Converts the placeholder value into all lowercase characters |
+
+---
+
 ## Configuration
 
 
 ### Faction Flags
 
-You can change the defaults of faction flags. These configuration files are located at `/mstore/factions_mflag/*.json`. Comments have been added to the below to explain the values in these files, but these comments should not be added to your actual configuration file as it will cause errors.
+You can change the defaults of faction flags. These configuration files are located at `/mstore/factions_mflag/*.json`. 
+
+**NOTE**: Comments have been added to the below to explain the values in these files, but these comments should not be added to your actual configuration file as it will cause errors.
 ```javascript
 {
   // The sort priority. Low values appear first in sorted lists.
@@ -252,6 +293,51 @@ You can change the defaults of faction flags. These configuration files are loca
   // Some flags can be rendered meaningless by settings in Factions or external plugins.
   // Say we set "editable" to false and "standard" to true for the "open" flag to force all factions being open.
   // In such case we might want to hide the open flag by setting "visible" false.
+  // If it can't be changed, why bother showing it?
+  "visible": true
+}
+```
+
+### Faction Permissions
+
+You can change the defaults of faction permissions. These configuration files are located at `/mstore/factions_mperm/*.json`. 
+
+**NOTE**: Comments have been added to the below to explain the values in these files, but these comments should not be added to your actual configuration file as it will cause errors.
+```javascript
+{
+  // The sort priority. Low values appear first in sorted lists.
+  // 1 is high up, 99999 is far down.
+  // Standard Faction perms use "thousand values" like 1000, 2000, 3000 etc to allow adding new perms inbetween.
+  // So 1000 might sound like a lot but it's actually the priority for the first perm.
+  "priority": 1000,
+ 
+  // The name of the perm. According to standard it should be fully lowercase just like the perm id.
+  // In fact the name and the id of all standard perms are the same.
+  // I just added the name in case anyone feel like renaming their perms for some reason.
+  "name": "build",
+ 
+  // The perm function described as an "order".
+  // The desc should match the format:
+  // "You are not allowed to X."
+  // "You are not allowed to edit the terrain."
+  "desc": "edit the terrain",
+ 
+  // Is this a territory perm meaning it has to do with territory construction, modification or interaction?
+  // True Examples: build, container, door, lever etc.
+  // False Examples: name, invite, deposit, withdraw, warp, etc.
+  "territory": true,
+ 
+  // Is this perm editable by players?
+  // With this we mean standard non administrator players.
+  // All perms can be changed using /f admin.
+  "editable": true,
+ 
+  // Is this perm visible to players?
+  // With this we mean standard non administrator players.
+  // All perms can be seen using /f admin.
+  // Some perms can be rendered meaningless by settings in Factions or external plugins.
+  // Say we set "editable" to false.
+  // In such case we might want to hide the perm by setting "visible" false.
   // If it can't be changed, why bother showing it?
   "visible": true
 }
