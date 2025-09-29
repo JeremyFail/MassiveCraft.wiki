@@ -4,8 +4,6 @@ FactionsChat is a Minecraft Spigot/Paper server plugin that integrates with Fact
 
 Below you will find useful instructions on how to setup/configure the FactionsChat plugin, as well as lists of commands and other useful resources that will help you successfully run FactionsChat on your Factions Minecraft server.
 
----
-
 ## Features
 
 - Configurable chat formatting
