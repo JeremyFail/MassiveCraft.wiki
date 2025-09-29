@@ -209,6 +209,52 @@ Below is a list of all permission nodes that must be assigned in order for a pla
 
 ---
 
+## Configuration
+
+
+### Faction Flags
+
+You can change the defaults of faction flags. These configuration files are located at `/mstore/factions_mflag/*.json`.
+`{
+  // The sort priority. Low values appear first in sorted lists.
+  // 1 is high up, 99999 is far down.
+  // Standard Faction flags use "thousand values" like 1000, 2000, 3000 etc to allow adding new flags inbetween.
+  // So 1000 might sound like a lot but it's actually the priority for the first flag.
+  "priority": 1000,
+ 
+  // The name of the flag. According to standard it should be fully lowercase just like the flag id.
+  // In fact the name and the id of all standard flags are the same.
+  // I just added the name in case anyone feel like renaming their flags for some reason.
+  "name": "open",
+ 
+  // The flag function described as a question.
+  "desc": "Can the faction be joined without an invite?",
+ 
+  // The flag function described when true.
+  "descYes": "An invite is required to join.",
+ 
+  // The flag function described when false.
+  "descNo": "Anyone can join. No invite required.",
+ 
+  // What is the standard (aka default) flag value?
+  // This value will be set for factions from the beginning.
+  "standard": false,
+ 
+  // Is this flag editable by players?
+  // With this we mean standard non administrator players.
+  // All flags can be changed using /f admin.
+  "editable": true,
+ 
+  // Is this flag visible to players?
+  // With this we mean standard non administrator players.
+  // All flags can be seen using /f admin.
+  // Some flags can be rendered meaningless by settings in Factions or external plugins.
+  // Say we set "editable" to false and "standard" to true for the "open" flag to force all factions being open.
+  // In such case we might want to hide the open flag by setting "visible" false.
+  // If it can't be changed, why bother showing it?
+  "visible": true
+}`
+
 ## Credits
 
 Continuation of [Factions 3](https://github.com/magnusulf/Factions) by Madus, which was a continuation of [MassiveCraft Factions 2](https://github.com/MassiveCraft/Factions) by Cayorion, Ulumulu1510, MarkehMe, and Brettflan.
