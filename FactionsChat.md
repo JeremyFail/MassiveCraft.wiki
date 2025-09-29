@@ -235,7 +235,7 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 | `upper`  | Converts the placeholder value into all uppercase characters |
 | `lower`  | Converts the placeholder value into all lowercase characters |
 
-## Supported Integrations
+# Supported Integrations
 
 - **EssentialsX:** SocialSpy support for monitoring private channels
 - **DiscordSRV:** Optional relay for staff chat to Discord
