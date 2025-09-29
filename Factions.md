@@ -1,12 +1,10 @@
-# Factions
-
 **_UNDER CONSTRUCTION_**
 
 Welcome to the Factions wiki! 
 
 Below you will find useful instructions on how to setup/configure the Factions Spigot/Paper plugin, as well as lists of commands and other useful resources that will help you successfully run a Factions Minecraft server.
 
-## Commands
+# Commands
 Here is a list of all the Factions commands. Each command will be explained in further detail below.
 * **/f ?,h,help [page=1]** - lists all factions commands in-game
 * **/f list [page=1]** - lists all factions
@@ -67,10 +65,10 @@ Here is a list of all the Factions commands. Each command will be explained in f
 * **/f v,version** - display plugin version
 
 
-## Command Permissions
+# Command Permissions
 Below is a list of all permission nodes that must be assigned in order for a player to use the corresponding faction commands. Note that this only gives them overall server permission to run the command (meaning they can type it into the chat). Even if they have that permission, some commands also require permission _within their faction_ to actually use that command, as some commands are still limited to only specific ranks within the faction.
 
-### General Player Permissions
+## General Player Permissions
 * `factions.basecommand`: {description: use factions base command, default: false}
 * `factions.access`: manage faction access (if the player also has permission within the faction)
     * `factions.access.deny`: deny faction access
@@ -209,10 +207,10 @@ Below is a list of all permission nodes that must be assigned in order for a pla
 
 ---
 
-## Configuration
+# Configuration
 
 
-### Faction Flags
+## Flags
 
 You can change the defaults of faction flags. These configuration files are located at `/mstore/factions_mflag/*.json`. 
 
@@ -259,7 +257,7 @@ You can change the defaults of faction flags. These configuration files are loca
 }
 ```
 
-### Faction Permissions
+## Permissions
 
 You can change the defaults of faction permissions. These configuration files are located at `/mstore/factions_mperm/*.json`. 
 
@@ -306,20 +304,20 @@ You can change the defaults of faction permissions. These configuration files ar
 
 ---
 
-## Supported Integrations
+# Supported Integrations
 
 Factions supports several integrations with external plugins. Additionally, plugins can integrate directly with Factions using the Factions and MassiveCore API. If you are a developer and want more details on integrating Factions with your plugin, see the developer integration guide. Integrations built directly into Factions include:
 
 - [Dynmap](https://www.spigotmc.org/resources/dynmap%C2%AE.274/)
 - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
 
-### Dynmap Integration
+## Dynmap Integration
 
 Factions supports displaying faction claims on Dynmap.
 
 **MORE DETAILS TO COME**
 
-### PlaceholderAPI Integration
+## PlaceholderAPI Integration
 
 Factions supports placeholders for use with other plugins via PlaceholderAPI. The following placeholders exist:
 
@@ -333,7 +331,7 @@ Factions supports placeholders for use with other plugins via PlaceholderAPI. Th
 - `%rel_factions_relation%` - The relationship name of the player compared to another player (example: if a player is an ally, will display the word "Ally")
 - `%rel_factions_relation_color%` - The relationship color of the player compared to another player (example: if a player is an ally, will use the configured ally color from the Factions configuration)
 
-#### Modifiers
+### Modifiers
 
 In addition to the placeholders themselves, we also support several conditional modifiers. These modifiers only apply if the placeholder it's attached to actually resolves to a value.
 
@@ -359,6 +357,6 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 
 ---
 
-## Credits
+# Credits
 
 Continuation of [Factions 3](https://github.com/magnusulf/Factions) by Madus, which was a continuation of [MassiveCraft Factions 2](https://github.com/MassiveCraft/Factions) by Cayorion, Ulumulu1510, MarkehMe, and Brettflan.
