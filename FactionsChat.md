@@ -16,8 +16,6 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 - Per-player chat mode persistence
 - Configurable local chat range
 
----
-
 ## Commands
 
 ### Player Commands
@@ -32,8 +30,6 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 | Command | Description |
 |---------|-------------|
 | `/f c reload` | Reloads the plugin configuration (requires permission) |
-
----
 
 ## Permissions
 
@@ -66,8 +62,6 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 |-----------------|-------------|
 | `factions.chat.staff` | Use Staff chat (usually for moderators/admins) |
 | `factions.chat.reload` | Allows reloading the plugin configuration |
-
----
 
 ## Configuration
 
@@ -241,15 +235,11 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 | `upper`  | Converts the placeholder value into all uppercase characters |
 | `lower`  | Converts the placeholder value into all lowercase characters |
 
----
-
 ## Supported Integrations
 
 - **EssentialsX:** SocialSpy support for monitoring private channels
 - **DiscordSRV:** Optional relay for staff chat to Discord
 - **PlaceholderAPI:** Advanced placeholder support
-
----
 
 ## Requirements
 
@@ -259,15 +249,11 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 - (Optional) [DiscordSRV](https://modrinth.com/plugin/discordsrv)
 - (Optional) [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
 
----
-
 ## Troubleshooting
 
 - Ensure all dependencies are installed and up to date.
 - Use `/f c reload` after editing `config.yml`.
 - Check permissions if users cannot access certain channels or use certain features.
-
----
 
 ## Credits
 
