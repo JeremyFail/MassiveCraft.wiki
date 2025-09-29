@@ -4,7 +4,7 @@ FactionsChat is a Minecraft Spigot/Paper server plugin that integrates with Fact
 
 Below you will find useful instructions on how to setup/configure the FactionsChat plugin, as well as lists of commands and other useful resources that will help you successfully run FactionsChat on your Factions Minecraft server.
 
-## Features
+# Features
 
 - Configurable chat formatting
 - Multiple chat channels: Ally, Truce, Faction, Enemy, Neutral, Local, Global, Staff, World
@@ -16,7 +16,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 - Per-player chat mode persistence
 - Configurable local chat range
 
-## Commands
+# Commands
 
 ### Player Commands
 
@@ -31,7 +31,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 |---------|-------------|
 | `/f c reload` | Reloads the plugin configuration (requires permission) |
 
-## Permissions
+# Permissions
 
 ### Channel Permissions
 
@@ -63,7 +63,7 @@ Below you will find useful instructions on how to setup/configure the FactionsCh
 | `factions.chat.staff` | Use Staff chat (usually for moderators/admins) |
 | `factions.chat.reload` | Allows reloading the plugin configuration |
 
-## Configuration
+# Configuration
 
 All configuration is handled in the `config.yml` file generated in your plugin folder after first run. This file will also be updated with new values when the plugin is updated with new features.
 
@@ -241,7 +241,7 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 - **DiscordSRV:** Optional relay for staff chat to Discord
 - **PlaceholderAPI:** Advanced placeholder support
 
-## Requirements
+# Requirements
 
 - MassiveCore
 - Factions
@@ -249,12 +249,12 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 - (Optional) [DiscordSRV](https://modrinth.com/plugin/discordsrv)
 - (Optional) [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
 
-## Troubleshooting
+# Troubleshooting
 
 - Ensure all dependencies are installed and up to date.
 - Use `/f c reload` after editing `config.yml`.
 - Check permissions if users cannot access certain channels or use certain features.
 
-## Credits
+# Credits
 
 Based on [Factions3Chat by eirikh1996](https://github.com/eirikh1996/Factions3Chat), rewritten and extended in Java.
