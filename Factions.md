@@ -1191,9 +1191,9 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 
 ## WorldGuard Integration
 
-Factions supports WorldGuard integration by preventing claims in WorldGuard regions - unless the claiming player is in admin override mode, or has the `factions.allowregionclaim.{regionId}` permission (with the region ID they are allowed to claim in).
+Factions supports WorldGuard by preventing claims in WorldGuard regions - unless the claiming player is in admin override mode, or has the `factions.allowregionclaim.{regionId}` permission (with the region ID they are allowed to claim in).
 
-The WorldGuard integration can be enabled in the main config.
+The WorldGuard integration can be enabled or disabled in the main config.
 
 ---
 
