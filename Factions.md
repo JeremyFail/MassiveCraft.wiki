@@ -214,7 +214,7 @@ Below is a list of all permission nodes that must be assigned in order for a pla
 
 ### Faction Flags
 
-You can change the defaults of faction flags. These configuration files are located at `/mstore/factions_mflag/*.json`.
+You can change the defaults of faction flags. These configuration files are located at `/mstore/factions_mflag/*.json`. Comments have been added to the below to explain the values in these files, but these comments should not be added to your actual configuration file as it will cause errors.
 ```javascript
 {
   // The sort priority. Low values appear first in sorted lists.
