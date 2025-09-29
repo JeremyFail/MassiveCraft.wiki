@@ -1144,6 +1144,7 @@ Factions supports several integrations with external plugins. Additionally, plug
 
 - [Dynmap](https://www.spigotmc.org/resources/dynmap%C2%AE.274/)
 - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
+- [WorldGuard](https://dev.bukkit.org/projects/worldguard)
 
 ## Dynmap Integration
 
@@ -1188,6 +1189,11 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 | `upper`  | Converts the placeholder value into all uppercase characters |
 | `lower`  | Converts the placeholder value into all lowercase characters |
 
+## WorldGuard Integration
+
+Factions supports WorldGuard integration by preventing claims in WorldGuard regions - unless the claiming player is in admin override mode, or has the `factions.allowregionclaim.{regionId}` permission (with the region ID they are allowed to claim in).
+
+The WorldGuard integration can be enabled in the main config.
 
 ---
 
