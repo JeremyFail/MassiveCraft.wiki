@@ -1,14 +1,10 @@
-# CreativeGates
-
 Welcome to the CreativeGates Wiki!
 
 CreativeGates is a simple, powerful portal plugin for Minecraft Spigot/Paper servers. It allows players to create teleportation gates and build gate networks without running a single command.
 
 Below you will find useful instructions on how to setup/configure the CreativeGates plugin, as well as a list of commands and other useful resources that will help you successfully run CreativeGates on your Minecraft server
 
----
-
-## Player Guide
+# Player Guide
 
 ### How to Create a Portal
 
@@ -49,9 +45,7 @@ Usage of this tool can be restricted to the gate creator by using magma cream as
 - Only gates with the same network name are linked.
 - If you break the frame, the portal will deactivate.
 
----
-
-## Admin Guide
+# Admin Guide
 
 ### Commands
 
@@ -143,9 +137,7 @@ Here's a breakdown of what each of these settings does:
 - `gateCreationDisabledWorlds`: A comma-separated list of world names that do not allow creation of CreativeGates. This is used to limit CreativeGates creation to only specific worlds. 
      - **Note**: Players with the `creativegates.create.bypassdisabled` permission will bypass this restriction and be able to create CreativeGates in the worlds listed in this setting.
 
----
-
-### Troubleshooting
+# Troubleshooting
 
 - Make sure MassiveCore is installed and up to date.
 - Check permissions if players cannot create or use gates.
@@ -153,8 +145,6 @@ Here's a breakdown of what each of these settings does:
 
 For more help, open an issue on GitHub.
 
----
-
-## Credits
+# Credits
 
 Continuation of [CreativeGates 3](https://github.com/magnusulf/CreativeGates) by Madus, which was a continuation of [MassiveCraft CreativeGates 2](https://github.com/MassiveCraft/CreativeGates) by Cayorion and Ulumulu1510.
