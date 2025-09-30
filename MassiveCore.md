@@ -5,7 +5,7 @@ MassiveCore is a dependency library that is required to run the various MassiveC
 We may try to get rid of the need for MassiveCore in the future, as it's unlikely that many plugins these days actually use it other than the original MassiveCraft plugins and their various forks, such as those contained in this repository.
 
 ## How do I install MassiveCore?
-There are no specific commands or configuration for MassiveCore itself, simply place it in your plugins directory with the actual plugin you're using, and that will allow it to use the MassiveCore library to function as it should.
+While MassiveCore does have a few commands, you should not need to use these under most circumstances. Additionally, there should be no configuration necessary. Simply place the MassiveCore JAR in your plugins directory with the actual plugin you're using, and that will allow it to use the MassiveCore library to function as it should.
 
 ## Credits
 
