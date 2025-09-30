@@ -133,7 +133,7 @@ The `FactionColl` class is a collection class that serves as the central managem
 | `getByName(String name)` | `Faction` | Gets a faction by name (case-insensitive) |
 | `getRelationNames(Faction faction, Set<Rel> rels)` | `Map<Rel, List<String>>` | Gets faction names grouped by relation type |
 
-#### Special Factions
+### Special Factions
 
 The FactionColl manages three special system factions that are automatically created:
 
@@ -426,8 +426,8 @@ The `Board` class represents faction territory data for a specific world, managi
 
 # Legacy API
 
-Factions has a long history. In Factions V2, the API was completely rewritten. This caused a rift in the community as some did not like the changes that were made at that time, and forks of the original Factions V1 were created. In Factions V3, we have kept the same API structure as Factions V2, maintaining backwards compatibility with Factions V2 while also building new features.
+Factions has a long history. In Factions V2, the API was completely rewritten as Factions had a major rewrite at that time. This caused a rift in the community as some did not like the changes that were made with this rewrite, and forks of the original Factions V1 were created. In Factions V3, we have kept the same API structure as Factions V2, maintaining backwards compatibility with Factions V2 while also building new features.
 
-The forks of Factions V1 still exist and use what we now refer to as the "legacy API". Some of the classes in the legacy API were `FPlayer`, `FLocation`, `Board` (not the same as the new `Board` class - the package path is different), `Faction` (not the same as the new `Faction` class - the package path is different). If you ever see reference to these in code, know that these are references to that legacy API.
+The forks of Factions V1 still exist and use what we now refer to as the "legacy API". Some of the classes in the legacy API were `FPlayer`, `FLocation`, `Board` (not the same as the new `Board` class - the package path is different), `Faction` (not the same as the new `Faction` class - the package path is different). If you ever see reference to these in code, know that these are references to that legacy API, **_not_** the current API.
 
 **We do _NOT_ officially support the legacy API for usage with Factions V3.** However, we did build in a basic compatibility layer to allow plugins that integrate with these other Factions plugins using the legacy API to theoretically work with Factions V3. Please note however that not all features may work, and these integrations are not supported in any way. If legacy API usage is detected, a message will be displayed in the server console upon server start for the offending plugin. If any issues are experienced, please direct the developers of those plugins to this documentation and ask them to please implement proper Factions V3 support. Direct them to log an issue if there are any questions or concerns.
