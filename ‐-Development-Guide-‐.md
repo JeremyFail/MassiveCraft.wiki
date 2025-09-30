@@ -1,5 +1,13 @@
 Welcome to the Factions Development Guide! This guide aims to provide developers with the necessary information to be able to integrate other Spigot/Paper plugins with Factions V3.
 
+# Importing Factions into your Project
+
+In order to use the API and allow your plugin to compile, you will need to import Factions (and potentially MassiveCore) into your project. Note that you do not need to shade in the API as it will be accessible on the server when Factions is installed. You should however be sure to safety check and not run any MassiveCore or Factions methods if the plugins are not found.
+
+Instructions on how to import the JAR into your project are beyond the scope of this development guide. You should be able to find this information for your IDE or code editor online. Check the documentation for whatever IDE or code editor you prefer to use.
+
+Note that the JARs provided to the public do not contain the actual source `.java` files (this decreases the size of the output JAR), so documentation of the methods will likely be missing when you import them and attempt to use them in your code. You can always build Factions yourself and in the POM files tell it to include the source code in the JAR if you wanted to have the documentation. Hopefully in the future we can provide Javadocs and possibly even a Javadoc JAR designed for API usage only.
+
 # Depending on Factions
 
 If your plugin is going to depend on Factions, you should indicate this in your `plugin.yml` to ensure Factions is loaded before your plugin. This looks something like this:
@@ -108,7 +116,7 @@ There are several core components to the Factions API. To integrate with Faction
 - BoardColl (`com.massivecraft.factions.entity.BoardColl`)
 - Board (`com.massivecraft.factions.entity.Board`)
 
-There are additional entity classes dealing with configuration, permissions, etc. Factions is open-source so if you need to integrate with additional features such as those, you can check the source code to see the classes available.
+Note that in the below documentation, we have not included every last bit of detail about every method (we have even left some methods out). Factions is open-source so if you need to integrate with additional features, you can always check the source code of these classes to read up on them more. Additionally, there are additional entity classes dealing with configuration, permissions, etc. which you can review the source code if you need to integrate with those features.
 
 ## FactionColl
 
@@ -119,12 +127,9 @@ The `FactionColl` class is a collection class that serves as the central managem
 | Method | Return Type | Description |
 |--------|-------------|-------------|
 | `get()` | `FactionColl` | Static method to get the FactionColl singleton instance |
-| `onTick()` | `void` | Called periodically for maintenance tasks |
-| `setActive(boolean active)` | `void` | Sets the collection as active and creates special factions |
-| `createSpecialFactions()` | `void` | Creates the special system factions (None, SafeZone, WarZone) |
-| `getNone()` | `Faction` | Gets or creates the Wilderness (None) faction |
-| `getSafezone()` | `Faction` | Gets or creates the SafeZone faction |
-| `getWarzone()` | `Faction` | Gets or creates the WarZone faction |
+| `getNone()` | `Faction` | Gets the Wilderness (None) faction |
+| `getSafezone()` | `Faction` | Gets the SafeZone faction |
+| `getWarzone()` | `Faction` | Gets the WarZone faction |
 | `getByName(String name)` | `Faction` | Gets a faction by name (case-insensitive) |
 | `getRelationNames(Faction faction, Set<Rel> rels)` | `Map<Rel, List<String>>` | Gets faction names grouped by relation type |
 
@@ -154,20 +159,18 @@ The `Faction` class represents a player faction. It manages faction properties, 
 | Method | Return Type | Description |
 |--------|-------------|-------------|
 | `get(Object oid)` | `Faction` | Static method to get a Faction instance by ID |
-| `load(Faction that)` | `Faction` | Load data from another Faction instance |
-| `preDetach(String id)` | `void` | Called before the faction is detached from storage |
 | `isNone()` | `boolean` | Checks if this is the Wilderness (none) faction |
 | `isNormal()` | `boolean` | Checks if this is a normal faction (not Wilderness) |
 | `isWarZone()` | `boolean` | Checks if this is the WarZone faction |
 | `isSafeZone()` | `boolean` | Checks if this is the SafeZone faction |
 | `getName()` | `String` | Gets the faction name (sanitized, no color codes) |
-| `setName(String name)` | `void` | Sets the faction name |
 | `getNameUnsanitized()` | `String` | Gets the faction name with color codes preserved |
 | `getComparisonName()` | `String` | Gets the name formatted for comparison (lowercase, no special chars) |
 | `getName(String prefix)` | `String` | Gets the faction name with a prefix |
 | `getNameUnsanitized(String prefix)` | `String` | Gets the unsanitized faction name with a prefix |
 | `getName(RelationParticipator observer)` | `String` | Gets the faction name formatted for the observer |
 | `getNameUnsanitized(RelationParticipator observer)` | `String` | Gets the unsanitized faction name formatted for the observer |
+| `setName(String name)` | `void` | Sets the faction name |
 | `hasDescription()` | `boolean` | Checks if the faction has a description |
 | `getDescription()` | `String` | Gets the faction description |
 | `setDescription(String description)` | `void` | Sets the faction description |
@@ -183,7 +186,7 @@ The `Faction` class represents a player faction. It manages faction properties, 
 | `getAge(long now)` | `long` | Gets the faction age relative to a timestamp |
 | `getWarps()` | `EntityInternalMap<Warp>` | Gets the faction's warps collection |
 | `getWarp(Object oid)` | `Warp` | Gets a specific warp by ID |
-| `getWarpPS(Object oid)` | `PS` | Gets the location of a specific warp |
+| `getWarpPS(Object oid)` | `PS` | Gets the location of a specific warp as a `PS` object |
 | `addWarp(Warp warp)` | `String` | Adds a warp to the faction |
 | `removeWarp(Warp warp)` | `Warp` | Removes a warp from the faction |
 | `getPowerBoost()` | `double` | Gets the faction's power boost |
@@ -218,7 +221,6 @@ The `Faction` class represents a player faction. It manages faction properties, 
 | `setFlag(String flagId, boolean value)` | `Boolean` | Sets a flag value by ID |
 | `setFlag(MFlag flag, boolean value)` | `Boolean` | Sets a flag value |
 | `getPerms()` | `Map<String, Set<String>>` | Gets the faction's permissions |
-| `createNewPermMap()` | `Map<String, Set<String>>` | Creates a new permission map |
 | `isPlayerPermitted(MPlayer mplayer, String permId)` | `boolean` | Checks if a player has a permission |
 | `isPlayerPermitted(MPlayer mplayer, MPerm mperm)` | `boolean` | Checks if a player has a permission |
 | `isFactionPermitted(Faction faction, String permId)` | `boolean` | Checks if a faction has a permission |
@@ -286,11 +288,7 @@ The `MPlayer` class represents a player in the Factions plugin, storing faction-
 | Method | Return Type | Description |
 |--------|-------------|-------------|
 | `get(Object oid)` | `MPlayer` | Static method to get an MPlayer instance by ID |
-| `load(MPlayer that)` | `MPlayer` | Load data from another MPlayer instance |
 | `isDefault()` | `boolean` | Checks if this is a default MPlayer with no custom data |
-| `postAttach(String id)` | `void` | Called after the MPlayer is attached to storage |
-| `postDetach(String id)` | `void` | Called after the MPlayer is detached from storage |
-| `preClean()` | `void` | Called before cleaning up the MPlayer |
 | `getAutoClaimFaction()` | `Faction` | Gets the faction for auto-claiming |
 | `setAutoClaimFaction(Faction autoClaimFaction)` | `void` | Sets the faction for auto-claiming |
 | `isSeeingChunk()` | `boolean` | Checks if player is seeing chunk borders |
@@ -366,8 +364,6 @@ The `BoardColl` class is a collection that manages all `Board` entities across d
 | Method | Return Type | Description |
 |--------|-------------|-------------|
 | `get()` | `BoardColl` | Static method to get the BoardColl singleton instance |
-| `onTick()` | `void` | Called periodically for maintenance tasks |
-| `fixId(Object oid)` | `String` | Fixes and validates an ID for board entities |
 | `getTerritoryAccessAt(PS ps)` | `TerritoryAccess` | Gets territory access information at a location |
 | `getFactionAt(PS ps)` | `Faction` | Gets the faction that owns a chunk at the given location |
 | `setTerritoryAccessAt(PS ps, TerritoryAccess territoryAccess)` | `void` | Sets territory access at a location |
@@ -394,7 +390,6 @@ The `BoardColl` class is a collection that manages all `Board` entities across d
 | `getNearbyChunks(Collection<PS> chunks, int distance)` | `Set<PS>` | Static method to get chunks near a collection of chunks |
 | `getDistinctFactions(Collection<PS> chunks)` | `Set<Faction>` | Static method to get unique factions from chunk collection |
 | `getChunkFaction(Collection<PS> chunks)` | `Map<PS, Faction>` | Static method to map chunks to their owning factions |
-| `getForests(Collection<PS> pss)` | `List<Collection<PS>>` | Static method to group connected chunks into forests |
 
 ## Board
 
@@ -405,12 +400,9 @@ The `Board` class represents faction territory data for a specific world, managi
 | Method | Return Type | Description |
 |--------|-------------|-------------|
 | `get(Object oid)` | `Board` | Static method to get a Board instance by ID |
-| `load(Board that)` | `Board` | Load data from another Board instance |
 | `isDefault()` | `boolean` | Checks if this is the default (empty) board |
 | `getMap()` | `Map<PS, TerritoryAccess>` | Gets unmodifiable map of chunks to territory access |
 | `getMapRaw()` | `Map<PS, TerritoryAccess>` | Gets the raw (modifiable) map of chunks |
-| `Board()` | | Default constructor |
-| `Board(Map<PS, TerritoryAccess> map)` | | Constructor with initial territory map |
 | `getTerritoryAccessAt(PS ps)` | `TerritoryAccess` | Gets territory access at a specific location |
 | `getFactionAt(PS ps)` | `Faction` | Gets the faction owning a chunk at the location |
 | `setTerritoryAccessAt(PS ps, TerritoryAccess territoryAccess)` | `void` | Sets territory access at a location |
