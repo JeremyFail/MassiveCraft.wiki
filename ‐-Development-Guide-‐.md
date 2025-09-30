@@ -10,7 +10,9 @@ name: YourPlugin
 depend: [Factions, MassiveCore]
 ```
 
-Note that you _may_ not need to actually depend on MassiveCore unless you need to access API classes/methods in MassiveCore. This ultimately will depend on what you are doing with your integration and what you need out of Factions. While Factions itself depends on MassiveCore, technically if you are accessing MassiveCore classes/methods directly, your `plugin.yml` file should include it as a dependency. You may see console warnings if you attempt to access MassiveCore classes/methods directly without indicating it as a dependency.
+Note that you _may_ not need to actually depend on MassiveCore unless you need to access API classes/methods in MassiveCore. This ultimately will depend on what you are doing with your integration and what you need out of Factions. 
+
+While Factions itself depends on MassiveCore, technically if you are accessing MassiveCore classes/methods directly, your `plugin.yml` file should include it as a dependency. You may see console warnings if you attempt to access MassiveCore classes/methods directly without indicating it as a dependency. We recommend following best practices of the `plugin.yml` structure as you develop your integration.
 
 # Basic Usage
 
