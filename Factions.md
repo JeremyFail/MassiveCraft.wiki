@@ -152,7 +152,6 @@ Below is a list of all permission nodes that must be assigned in order for a pla
     * `factions.relation.set`: set relation wish to another faction
     * `factions.relation.wishes`: list the relation wishes
 * `factions.seechunk`: see the chunk you stand in
-* `factions.seechunkold`: see the chunk you stand in
 * `factions.status`: show status
 * `factions.tax`: manage taxes
     * `factions.tax.faction`: show faction tax
