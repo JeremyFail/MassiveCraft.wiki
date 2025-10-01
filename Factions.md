@@ -1135,7 +1135,7 @@ You can change the defaults of faction permissions. These configuration files ar
 
 # Supported Integrations
 
-Factions supports several integrations with external plugins. Additionally, plugins can integrate directly with Factions using the Factions and MassiveCore API. If you are a developer and want more details on integrating Factions with your plugin, see the [development guide](https://github.com/JeremyFail/MassiveCraft/wiki/%E2%80%90-Development-Guide-%E2%80%90). Integrations built directly into Factions include:
+Factions supports several integrations with external plugins. Additionally, plugins can integrate directly with Factions using the Factions and MassiveCore API. If you are a developer and want more details on integrating Factions with your plugin, see the [development guide](https://github.com/JeremyFail/MassiveCraft/wiki/%E2%80%90-Factions-Development-Guide-%E2%80%90). Integrations built directly into Factions include:
 
 - [Dynmap](https://www.spigotmc.org/resources/dynmap%C2%AE.274/)
 - [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)
