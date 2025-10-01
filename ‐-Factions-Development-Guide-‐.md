@@ -424,6 +424,10 @@ The `Board` class represents faction territory data for a specific world, managi
 | `isConnectedPs(PS ps, Faction faction)` | `boolean` | Checks if location is connected to faction territory |
 | `isAnyConnectedPs(Set<PS> pss, Faction faction)` | `boolean` | Checks if any location is connected to faction territory |
 
+## Events
+
+Factions has several events you can listen to in your plugins. You can see them here: [https://github.com/JeremyFail/MassiveCraft/tree/feature/V3.4.0/Factions/src/com/massivecraft/factions/event](https://github.com/JeremyFail/MassiveCraft/tree/feature/V3.4.0/Factions/src/com/massivecraft/factions/event)
+
 # Legacy API
 
 Factions has a long history. In Factions V2, the API was completely rewritten as Factions had a major rewrite at that time. This caused a rift in the community as some did not like the changes that were made with this rewrite, and forks of the original Factions V1 were created. In Factions V3, we have kept the same API structure as Factions V2, maintaining backwards compatibility with Factions V2 while also building new features.
