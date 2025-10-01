@@ -1151,15 +1151,32 @@ Factions supports displaying faction claims on Dynmap.
 
 Factions supports placeholders for use with other plugins via PlaceholderAPI. The following placeholders exist:
 
+#### Faction Placeholders
 - `%factions_faction_name%` - The name of the faction the player is in (will be blank if they are not in a faction)
 - `%factions_faction_nameforce%` - the name of the faction the player is in (even if they are not in a faction)
+- `%factions_faction_power%` - the current power of the faction the player is in
+- `%factions_faction_powermax%` - the maximum amount of power that the faction the player is in can have
+- `%factions_faction_claims%` - the current number of claims of the faction the player is in
+- `%factions_faction_onlinemembers%` - the current number of online members of the faction the player is in
+- `%factions_faction_allmembers%` - the current number of members of the faction the player is in
+
+#### Player Placeholders
+- `%factions_player_name%` - The player's name
+- `%factions_player_power%` - The current power of the player
+- `%factions_player_powermax%` - The maximum amount of power a player can have
 - `%factions_player_rank%` - The name of the rank the player holds (will be blank if they are not in a faction)
 - `%factions_player_rankforce%` - The name of the rank the player holds (even if they are not in a faction)
 - `%factions_player_rankprefix%` - The prefix of the rank the player holds (will be blank if they are not in a faction)
 - `%factions_player_rankprefixforce%` - The prefix of the rank the player holds (even if they are not in a faction)
-- `%factions_player_title%` - The title the player currently holds
+- `%factions_player_title%` - The title the player currently holds (will be blank if they are not in a faction/don't have a title)
+
+#### Relational Placeholders
 - `%rel_factions_relation%` - The relationship name of the player compared to another player (example: if a player is an ally, will display the word "Ally")
+- `%rel_factions_relation_lowercase%` - lowercase version of the above (this could also be achieved using modifiers)
 - `%rel_factions_relation_color%` - The relationship color of the player compared to another player (example: if a player is an ally, will use the configured ally color from the Factions configuration)
+
+
+
 
 ### Modifiers
 
