@@ -428,6 +428,25 @@ The `Board` class represents faction territory data for a specific world, managi
 
 Factions has several events you can listen to in your plugins. You can see them here: [https://github.com/JeremyFail/MassiveCraft/tree/feature/V3.4.0/Factions/src/com/massivecraft/factions/event](https://github.com/JeremyFail/MassiveCraft/tree/feature/V3.4.0/Factions/src/com/massivecraft/factions/event)
 
+### Example
+
+Here is a simple example of hooking into a Factions event:
+
+```java
+@EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+public void dissallowRenamingToHurr(EventFactionsNameChange event)
+{
+    // If the new faction name is "FooBar" ...
+    if (!"FooBar".equalsIgnoreCase(event.getNewName())) return;
+
+    // ... then cancel the event ...
+    event.setCancelled(true);
+	
+    // ... and inform the command sender.
+    event.getSender().sendMessage("You may not rename your faction to FooBar!");
+}
+```
+
 # Legacy API
 
 Factions has a long history. In Factions V2, the API was completely rewritten as Factions had a major rewrite at that time. This caused a rift in the community as some did not like the changes that were made with this rewrite, and forks of the original Factions V1 were created. In Factions V3, we have kept the same API structure as Factions V2, maintaining backwards compatibility with Factions V2 while also building new features.
