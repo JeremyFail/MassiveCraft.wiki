@@ -1175,8 +1175,8 @@ Factions supports placeholders for use with other plugins via PlaceholderAPI. Th
 - `%rel_factions_relation_lowercase%` - lowercase version of the above (this could also be achieved using modifiers)
 - `%rel_factions_relation_color%` - The relationship color of the player compared to another player (example: if a player is an ally, will use the configured ally color from the Factions configuration)
 
-
-
+#### Legacy Placeholders
+Please note that some legacy placeholders do still work/exist and are not documented in the list above, but they are not officially supported. We recommend using the above placeholders and only officially support those in the lists above.
 
 ### Modifiers
 
