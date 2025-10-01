@@ -69,7 +69,7 @@ Here is a list of all the Factions commands. Each command will be explained in f
 Below is a list of all permission nodes that must be assigned in order for a player to use the corresponding faction commands. Note that this only gives them overall server permission to run the command (meaning they can type it into the chat). Even if they have that permission, some commands also require permission _within their faction_ to actually use that command, as some commands are still limited to only specific ranks within the faction.
 
 ### General Player Permissions
-* `factions.basecommand`: {description: use factions base command, default: false}
+* `factions.basecommand`: use main factions command
 * `factions.access`: manage faction access (if the player also has permission within the faction)
     * `factions.access.deny`: deny faction access
         * `factions.access.deny.one`: deny access in a single chunk
