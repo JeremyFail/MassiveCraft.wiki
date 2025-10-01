@@ -193,7 +193,9 @@ For more details on formatting and color codes, see the [Minecraft Formatting Co
 
 FactionsChat now supports placeholders to use in the chat format string! 
 
-If you have PlaceholderAPI installed, FactionsChat will run all placeholders through PlaceholderAPI. Otherwise, we have built-in placeholder support for basic compatibility with Factions. Note that the built-in ones are the same for the list supported by PlaceholderAPI (though there are a few available through PlaceholderAPI that are not available as built-in placeholders - the majority of them exist as built-in ones though).
+If you have PlaceholderAPI installed, FactionsChat will run all placeholders through PlaceholderAPI. You will be able to use any of the [Factions Placeholders](https://github.com/JeremyFail/MassiveCraft/wiki/Factions#placeholderapi-integration) in your chat format string, as well as any placeholders registered by other plugins.
+
+If you don't have PlaceholderAPI installed, don't worry! We have built-in placeholder support for basic compatibility with Factions. The list of placeholders available without PlaceholderAPI is less, but does provide the main functionality that most servers need for usage in chat. Here is the list of supported built-in placeholders:
 
 - `%factions_faction_name%` - The name of the faction the player is in (will be blank if they are not in a faction)
 - `%factions_faction_nameforce%` - the name of the faction the player is in (even if they are not in a faction)
@@ -216,7 +218,7 @@ We also have two special placeholders that are not part of PlaceholderAPI or par
 
 In addition to the placeholders themselves, we also support several conditional modifiers, which work both with external placeholder integrations and with our internal placeholders (with one exception - they do not work with the display name or message). These modifiers only apply if the placeholder it's attached to actually resolves to a value.
 
-For example, if you wanted to add a space to the right or left of a placeholder, but you only wanted to do that if the value that resolves for that placeholder actually contains text, you can add one of the padding placeholders listed below to do that. A common use-case for this is on the Faction name - the Faction name is blank if the player is not in a faction. So, if you wanted a space between the Faction name and some other text but you only want that space to be added **if** the player is in a Faction, you would want to use a modifier rather than a hard-coded space in your format.
+For example, if you wanted to add a space to the right or left of a placeholder, but you only wanted to do that if the value that resolves for that placeholder actually contains text, you can add one of the padding placeholders listed below to do that. A common use-case for this is on the Faction name - the Faction name is blank if the player is not in a faction. So, if you wanted a space between the Faction name and some other text but you only want that space to be added **if** the player is in a Faction, you would want to use a modifier rather than an explicit/hard-coded space in your format.
 
 To add a modifier to a placeholder, use the pipe delimiter `|` right before the closing percent sign, followed by your modifier (or modifiers - you can use more than one!).
 
