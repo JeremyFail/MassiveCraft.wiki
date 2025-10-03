@@ -1,3 +1,4 @@
+![Factions Logo](https://jeremyfail.dev/projects/plugins/factions/img/hero.png)
 **_UNDER CONSTRUCTION_**
 
 Welcome to the Factions wiki! 
