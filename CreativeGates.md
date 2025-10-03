@@ -1,3 +1,4 @@
+![CreativeGates Logo](https://jeremyfail.dev/projects/plugins/creativegates/img/hero.png)
 Welcome to the CreativeGates Wiki!
 
 CreativeGates is a simple, powerful portal plugin for Minecraft Spigot/Paper servers. It allows players to create teleportation gates and build gate networks without running a single command.
