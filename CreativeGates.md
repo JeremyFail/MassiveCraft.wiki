@@ -112,19 +112,25 @@ That said, you can modify the main configuration settings. This configuration fi
     // Should players receive a message when teleporting through a CreativeGate?
     "teleportationMessageActive": true,
     
-    // Should players get permission to create gates per default? Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
+    // Should players get permission to create gates per default? 
+    // Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
     "permissionDefaultCreate": "TRUE",
     
-    // Should players get permission to use gates per default? Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
+    // Should players get permission to use gates per default? 
+    // Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
     "permissionDefaultUse": "TRUE",
     
-    // CreativeGates uses portal blocks for portals by default. Some people prefer portals made out of water. Set this to true to switch to water.
+    // CreativeGates uses portal blocks for portals by default. 
+    // Some people prefer portals made out of water. 
+    // Set this to true to switch to water.
     "usingWater": false,
     
-    // Should Zombified Piglins (previously known as Zombie Pigmen) be allowed to spawn from CreativeGates?
+    // Should Zombified Piglins (previously known as Zombie Pigmen) 
+    // be allowed to spawn from CreativeGates?
     "pigmanPortalSpawnAllowed": true,
     
-    // This defines the maximum gate content size. The flood fill algorithm stops running if no frame is found when the content has reached this size.
+    // This defines the maximum gate content size. The flood fill algorithm stops
+    // running if no frame is found when the content has reached this size.
     "maxarea": 200,
     
     // The blocks required in the frame. Defaults to two emerald blocks.
