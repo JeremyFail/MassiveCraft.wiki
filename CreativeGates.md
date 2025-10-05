@@ -86,57 +86,78 @@ Usage of this tool can be restricted to the gate creator by using magma cream as
 
 CreativeGates can use either portal blocks or water blocks for portal content. You decide which to use in the configuration.
 
-While nether portal blocks do work, one issue that can occur is that if a player creates a nether portal that would normally exit near your gate, when entering the nether portal, they might exit through your CreativeGate instead of the regular nether portal. If you encounter issues while also using standard nether portals, you can always disable the nether through your `server.properties` and add a custom nether map through other map plugins, along with a warp command or public portal to allow players to access that world. Alternatively, you can also switch to use water for your portals instead which would prevent that issue.
+While nether portal blocks do work, one issue that can occur is that if a player creates a nether portal that would normally exit near your gate, when entering the nether portal, they might exit through your CreativeGate instead of the regular nether portal. If you encounter issues while also using standard nether portals, you can always disable the nether through your `server.properties` or game rules (depending on the version of Minecraft you are running) and add a custom nether map through other map plugins, along with a warp command or public portal to allow players to access that world. Alternatively, you can also switch to use water for your portals instead which would prevent that issue.
 
 For water blocks to work you don’t need to do anything special. If you want both the vanilla nether world and portals while also using CreativeGates though, you may want to consider changing to use water portals in the config.
 
 #### Supported Configuration Values
 
-The config contains the following settings:
+Configuring CreativeGates is **optional**. The default configuration works perfectly in most cases.
 
-```json
+That said, you can modify the main configuration settings. This configuration file is located at `/mstore/creativegates_mconf/instance.json`. Modifications will automatically be detected and loaded into the server after a few seconds. You don’t need to run any additional reload command or restart the server for the modified settings to take effect.
+
+**NOTE**: Comments have been added to the below to explain the values in these files, but these comments should not be added to your actual configuration file as it will cause errors.
+
+```javascript
 {
+    // If you set this to false the plugin will be disabled.
+    "enabled": true,
+    
+    // You can decide what you want the base command aliases to be here.
     "aliasesCg": ["cg", "creativegates", "creativegate"],
+    
+    // Should players hear a sound when teleporting through a CreativeGate?
     "teleportationSoundActive": true,
+    
+    // Should players receive a message when teleporting through a CreativeGate?
     "teleportationMessageActive": true,
+    
+    // Should players get permission to create gates per default? Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
     "permissionDefaultCreate": "TRUE",
+    
+    // Should players get permission to use gates per default? Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
     "permissionDefaultUse": "TRUE",
+    
+    // CreativeGates uses portal blocks for portals by default. Some people prefer portals made out of water. Set this to true to switch to water.
     "usingWater": false,
+    
+    // Should Zombified Piglins (previously known as Zombie Pigmen) be allowed to spawn from CreativeGates?
     "pigmanPortalSpawnAllowed": true,
+    
+    // This defines the maximum gate content size. The flood fill algorithm stops running if no frame is found when the content has reached this size.
     "maxarea": 200,
+    
+    // The blocks required in the frame. Defaults to two emerald blocks.
     "blocksrequired": {
         "EMERALD_BLOCK": 2
     },
+    
+    // Is the name removed from the creation tool when creating a gate?
     "removingCreateToolName": true,
+    
+    // Is the whole create tool item removed when creating a gate?
     "removingCreateToolItem": false,
+    
+    // The material used for the gate creation tool.
     "materialCreate": "CLOCK",
+    
+    // The material used for the gate inspection tool.
     "materialInspect": "BLAZE_POWDER",
+    
+    // The material used for the network secrecy tool.
     "materialSecret": "MAGMA_CREAM",
+    
+    // The material used for the gate enter/exit mode tool.
     "materialMode": "BLAZE_ROD",
+    
+    // A comma-separated list of world names that do not allow creation of CreativeGates. 
+    // This is used to limit CreativeGates creation to only specific worlds.
+    // This does not prevent USAGE of gates in these worlds, only creation.
+    // NOTE: Players with the creativegates.create.bypassdisabled permission will bypass this 
+    //       restriction and be able to create CreativeGates in the worlds listed in this setting.
     "gateCreationDisabledWorlds": []
 }
 ```
-
-Here's a breakdown of what each of these settings does:
-
-- `enabled`: If you set this to false the plugin will be disabled.
-- `aliasesCg`: You can decide what you want the base command aliases to be here.
-- `teleportationSoundActive`: Should players hear a sound when teleporting through a CreativeGate?
-- `teleportationMessageActive`: Should players receive a message when teleporting through a CreativeGate?
-- `permissionDefaultCreate`: Should players get permission to create gates per default? Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
-- `permissionDefaultUse`: Should players get permission to use gates per default? Valid options are “TRUE”, “FALSE”, “OP” and “NOT_OP”.
-- `pigmanPortalSpawnAllowed`: Should Zombified Piglins (previously known as Zombie Pigmen) be allowed to spawn from CreativeGates?
-- `usingWater`: CreativeGates uses portal blocks for portals by default. Some people prefer portals made out of water.
-- `maxarea`: This defines the maximum gate content size. The flood fill algorithm stops running if no frame is found when the content has reached this size.
-- `blocksrequired`: The blocks required in the frame. Defaults to two emerald blocks.
-- `removingCreateToolName`: Is the name removed from the creation tool when creating a gate?
-- `removingCreateToolItem`: Is the whole create tool item removed when creating a gate?
-- `materialCreate`: The material used for the gate creation tool.
-- `materialInspect`: The material used for the gate inspection tool.
-- `materialSecret`: The material used for the network secrecy tool.
-- `materialMode`: The material used for the gate enter/exit mode tool.
-- `gateCreationDisabledWorlds`: A comma-separated list of world names that do not allow creation of CreativeGates. This is used to limit CreativeGates creation to only specific worlds. 
-     - **Note**: Players with the `creativegates.create.bypassdisabled` permission will bypass this restriction and be able to create CreativeGates in the worlds listed in this setting.
 
 # Troubleshooting
 
