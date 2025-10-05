@@ -1,3 +1,5 @@
+![Factions Logo](https://jeremyfail.dev/projects/plugins/factionschat/img/hero.png)
+
 Welcome to the FactionsChat Wiki! 
 
 FactionsChat is a Minecraft Spigot/Paper server plugin that integrates with Factions to provide advanced chat channels and formatting for faction-based servers.
