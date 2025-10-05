@@ -1,4 +1,4 @@
-![Factions Logo](https://jeremyfail.dev/projects/plugins/factionschat/img/hero.png)
+![FactionsChat Logo](https://jeremyfail.dev/projects/plugins/factionschat/img/hero.png)
 
 Welcome to the FactionsChat Wiki! 
 
