@@ -1,3 +1,5 @@
+![MassiveCore Logo](https://jeremyfail.dev/projects/plugins/img/MassiveCore3.png)
+
 ## What is MassiveCore?
 
 MassiveCore is a dependency library that is required to run the various MassiveCraft plugins.
