@@ -426,7 +426,7 @@ The `Board` class represents faction territory data for a specific world, managi
 
 ## Events
 
-Factions has several events you can listen to in your plugins. You can see them here: [https://github.com/JeremyFail/MassiveCraft/tree/feature/V3.4.0/Factions/src/com/massivecraft/factions/event](https://github.com/JeremyFail/MassiveCraft/tree/feature/V3.4.0/Factions/src/com/massivecraft/factions/event)
+Factions has several events you can listen to in your plugins. You can see them here: [https://github.com/JeremyFail/MassiveCraft/tree/master/Factions/src/com/massivecraft/factions/event](https://github.com/JeremyFail/MassiveCraft/tree/master/Factions/src/com/massivecraft/factions/event)
 
 ### Example
 
