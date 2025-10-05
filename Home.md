@@ -1,4 +1,4 @@
-# Welcome to the MassiveCraft wiki!
+# Welcome to the Wiki!
 
 This wiki contains documentation about how to setup and use the various MassiveCraft Spigot/Paper plugin forks contained in this repository.
 
