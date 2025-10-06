@@ -184,6 +184,8 @@ The `Faction` class represents a player faction. It manages faction properties, 
 | `setCreatedAtMillis(long createdAtMillis)` | `void` | Sets the faction creation timestamp |
 | `getAge()` | `long` | Gets the faction age in milliseconds |
 | `getAge(long now)` | `long` | Gets the faction age relative to a timestamp |
+| `getCreatedDate()` | `Date` | Gets the faction created date as a `Date` object |
+| `getCreatedDateString()` | `String` | Gets the faction created date using the `foundedDateFormat` config value |
 | `getWarps()` | `EntityInternalMap<Warp>` | Gets the faction's warps collection |
 | `getWarp(Object oid)` | `Warp` | Gets a specific warp by ID |
 | `getWarpPS(Object oid)` | `PS` | Gets the location of a specific warp as a `PS` object |
