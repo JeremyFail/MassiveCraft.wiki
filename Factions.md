@@ -1254,7 +1254,6 @@ The faction popup description is customizable using the `dynmapFactionDescriptio
 | `%players.leader%` | Faction leader name |
 | `%age%` | How long the faction has existed |
 | `%money%` | Faction bank balance |
-| `%flags.table3%` | Faction flags displayed in a 3-column table |
 | `%flags.table1%` - `%flags.table10%` | Faction flags in 1-10 column tables |
 | `%flags.map%` | All faction flags as a map (flag: value) |
 
