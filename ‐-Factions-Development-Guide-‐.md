@@ -160,7 +160,7 @@ The `Faction` class represents a player faction. It manages faction properties, 
 |--------|-------------|-------------|
 | `get(Object oid)` | `Faction` | Static method to get a Faction instance by ID |
 | `isNone()` | `boolean` | Checks if this is the Wilderness (none) faction |
-| `isNormal()` | `boolean` | Checks if this is a normal faction (not Wilderness) |
+| `isNormal()` | `boolean` | Checks if this is a normal faction (not Wilderness, WarZone, or SafeZone) |
 | `isWarZone()` | `boolean` | Checks if this is the WarZone faction |
 | `isSafeZone()` | `boolean` | Checks if this is the SafeZone faction |
 | `getName()` | `String` | Gets the faction name (sanitized, no color codes) |
