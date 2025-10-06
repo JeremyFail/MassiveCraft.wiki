@@ -984,6 +984,8 @@ You can modify the main configuration settings. This configuration file is locat
   // INTEGRATION: DYNMAP
   // -------------------------------------------- //
 
+  // SEE ADDITIONAL DETAILS ABOUT HOW TO CONFIGURE THESE VALUES IN THE INTEGRATION SECTION BELOW
+
   // Should the dynmap intagration be used?
   "dynmapEnabled": true,
 
@@ -1204,9 +1206,169 @@ To add a modifier to a placeholder, use the pipe delimiter `|` right before the 
 
 ## Dynmap Integration
 
-Factions supports displaying faction claims on Dynmap.
+The Dynmap integration automatically creates visual representations of faction territories on the Dynmap web interface. It automatically updates asynchronously every 15 seconds to update territory displays on the map without impacting server performance.
 
-**MORE DETAILS TO COME**
+### Features
+
+#### Territory Visualization
+- **Area Markers**: Faction territories are displayed as colored polygonal areas on the map
+- **Multi-World Support**: Territories are shown across all worlds where factions have claims
+- **Connected Territory Detection**: Adjacent chunks are automatically grouped into single polygons
+- **Real-Time Updates**: Territory changes are reflected on the map within 15 seconds
+
+#### Faction Information Popups
+When clicking on a faction territory, detailed information is displayed including:
+- Faction name and description
+- Leader and member list
+- Faction age
+- Bank balance (if economy integration is enabled)
+- Faction flags in a formatted table
+
+#### Visual Customization
+- **Per-Faction Styling**: Different factions can have unique colors and styles
+- **Special Faction Styling**: SafeZone and WarZone have distinct default appearances
+- **Line and Fill Properties**: Customizable border and fill colors, opacity, and line weight
+- **Layer Management**: Factions appear on a dedicated map layer
+
+### Basic Settings
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| `dynmapEnabled` | `true` | Enable/disable the entire Dynmap integration |
+| `dynmapLogTimeSpent` | `false` | Log performance timing information to console |
+| `dynmapLayerName` | `"Factions"` | Name of the layer in Dynmap's layer menu |
+| `dynmapLayerHiddenByDefault` | `false` | Whether the layer is hidden when first loading the map |
+| `dynmapLayerPriority` | `2` | Layer ordering priority (lower numbers appear first) |
+| `dynmapLayerMinimumZoom` | `0` | Minimum zoom level before layer becomes visible |
+
+### Faction Information Display
+
+The faction popup description is customizable using the `dynmapFactionDescription` setting. It supports various macros (placeholders) that will be replaced with real information about the faction:
+
+| Macro | Description |
+|-------|-------------|
+| `%name%` | Faction name |
+| `%description%` | Faction description |
+| `%players%` | List of faction members |
+| `%players.count%` | Number of players in the faction |
+| `%players.leader%` | Faction leader name |
+| `%age%` | How long the faction has existed |
+| `%money%` | Faction bank balance |
+| `%flags.table3%` | Faction flags displayed in a 3-column table |
+| `%flags.table1%` - `%flags.table10%` | Faction flags in 1-10 column tables |
+| `%flags.map%` | All faction flags as a map (flag: value) |
+
+
+**Dynamic Flag Macros:**
+For each faction flag (like `monsters`, `pvp`, `explosions`, etc.), you can use:
+- `%flagname.bool%` - The boolean value (true/false) of if it is enabled/disabled
+- `%flagname.boolcolor%` - Boolean value with green/red color formatting
+- `%flagname.color%` - Flag name with green/red color formatting
+
+**Flag Table System:**
+The `%flags.tableX%` macros automatically arrange all faction flags into HTML tables with X columns. For example:
+- `%flags.table1%` creates a single-column list
+- `%flags.table3%` creates a 3-column table (default used in template)
+- `%flags.table5%` creates a 5-column table for more compact display
+
+The flags are displayed with color coding: green for enabled flags, red for disabled flags. 
+
+**Default Description Template:**
+
+The description template uses HTML to display since it is displayed in a browser.
+
+```html
+<div class="infowindow">
+<span style="font-weight: bold; font-size: 150%;">%name%</span></br>
+<span style="font-style: italic; font-size: 110%;">%description%</span></br>
+</br>
+<span style="font-weight: bold;">Leader:</span> %players.leader%</br>
+<span style="font-weight: bold;">Members:</span> %players%</br>
+</br>
+<span style="font-weight: bold;">Age:</span> %age%</br>
+<span style="font-weight: bold;">Bank:</span> %money%</br>
+</br>
+<span style="font-weight: bold;">Flags:</span></br>
+%flags.table3%
+</div>
+```
+
+### Visibility Control
+
+| Setting | Description |
+|---------|-------------|
+| `dynmapVisibleFactions` | Faction names/UUIDs to show (empty = show all) |
+| `dynmapHiddenFactions` | Faction names/UUIDs to hide |
+| `dynmapShowMoneyInDescription` | Enable the `%money%` macro (requires thread-safe economy) |
+
+**World-Specific Visibility:**
+- Add `world:<worldname>` to show/hide all factions in a specific world
+- Faction specification supports both names and UUIDs
+
+### Visual Styling
+
+#### Default Style Properties
+
+By default, factions will all display the same on the map (same color/fill/etc.). This can be modified in the config with the setting `dynmapDefaultStyle`. The defaults are:
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| Line Color | `#00FF00` (Green) | Border color of territory areas |
+| Line Opacity | `0.8` | Border transparency (0.0-1.0) |
+| Line Weight | `3` | Border thickness in pixels |
+| Fill Color | `#00FF00` (Green) | Interior fill color |
+| Fill Opacity | `0.35` | Fill transparency (0.0-1.0) |
+| Home Marker | `greenflag` | Icon used for faction homes |
+| Boost | `false` | Whether areas appear above other markers |
+
+#### Per-Faction Style Overrides
+
+The `dynmapFactionStyles` setting allows customization of specific factions.
+
+NOTE: Comments have been added to the below to explain the values, but these comments should not be added to your actual configuration file as it will cause errors.
+
+```javascript
+"dynmapFactionStyles": {
+  "MyFactionName": {
+    "lineColor": "#0000FF",  // Blue borders
+    "fillColor": "#0000FF",  // Blue fill
+    "lineOpacity": 1.0,      // Solid borders
+    "fillOpacity": 0.5,      // Semi-transparent fill
+    "boost": true            // Appear above other markers
+  }
+}
+```
+
+**Default Special Faction Styles:**
+A few default styles exist for SafeZone and WarZone, but these can be modified.
+```javascript
+
+"SafeZone": {
+  "lineColor": "#FFAA00",    // Gold
+  "fillColor": "#FFAA00",    // Gold
+  "boost": false
+},
+"WarZone": {
+  "lineColor": "#FF0000",    // Red
+  "fillColor": "#FF0000",    // Red
+  "boost": false
+}
+```
+
+### Troubleshooting
+
+#### Common Issues
+
+- **Territories not showing**: Check `dynmapEnabled` and visibility settings
+- **Performance problems**: Enable `dynmapLogTimeSpent` to identify bottlenecks
+- **Money not displaying**: Ensure economy plugin is thread-safe then be sure to enable `dynmapShowMoneyInDescription`
+- **Wrong colors**: Verify faction names in `dynmapFactionStyles` match exactly
+
+#### Debug Options
+
+- Set `dynmapLogTimeSpent` in the config to `true` to monitor update performance
+- Check console for Dynmap integration error messages
+- Verify faction visibility with `dynmapVisibleFactions` and `dynmapHiddenFactions`
 
 ## WorldGuard Integration
 
