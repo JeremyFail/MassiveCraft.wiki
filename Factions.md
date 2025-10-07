@@ -510,6 +510,11 @@ You can modify the main configuration settings. This configuration file is locat
 
   // Will flying be disabled on pvp?
   "flyDisableOnPvp": false,
+
+  // The date format used when displaying the founded date of a faction
+  // Follows Java's SimpleDateFormat patterns
+  // For reference: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/SimpleDateFormat.html
+  "foundedDateFormat": "yyyy-MM-dd",
  
   // -------------------------------------------- //
   // DENY COMMANDS
@@ -1155,13 +1160,68 @@ Factions supports several integrations with external plugins. Additionally, plug
 Factions supports placeholders for use with other plugins via PlaceholderAPI. The following placeholders exist:
 
 #### Faction Placeholders
-- `%factions_faction_name%` - The name of the faction the player is in (will be blank if they are not in a faction)
-- `%factions_faction_nameforce%` - the name of the faction the player is in (even if they are not in a faction)
-- `%factions_faction_power%` - the current power of the faction the player is in
-- `%factions_faction_powermax%` - the maximum amount of power that the faction the player is in can have
-- `%factions_faction_claims%` - the current number of claims of the faction the player is in
-- `%factions_faction_onlinemembers%` - the current number of online members of the faction the player is in
-- `%factions_faction_allmembers%` - the current number of members of the faction the player is in
+- `%factions_faction_internal_id%` - The internal unique ID of the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_name%` - The name of the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_nameforce%` - the name of the faction the player is a member of (even if they are not a member of a faction)
+- `%factions_faction_description%` - The description of the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_power%` - the current power of the faction the player is a member of
+- `%factions_faction_powermax%` - the maximum amount of power that the faction the player is a member of can have
+- `%factions_faction_powerboost%` - the current power boost that the faction the player is a member of has (if any)
+- `%factions_faction_money_balance%` - the current money balance of the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_leader%` - the name of the faction leader of the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_founded%` - the founded date of the faction the player is a member of (format configurable in the config - will be blank if they are not a member of a faction)
+- `%factions_faction_peaceful%` - true/false if the faction the player is a member of is peaceful (will be blank if they are not a member of a faction)
+- `%factions_faction_home_formatted%` - the location of the faction home warp in the format `World (x, y, z)` (will be blank if there is no faction home warp)
+- `%factions_faction_home_world%` - the world the faction home warp is in (will be blank if there is no faction home warp)
+- `%factions_faction_home_x%` - the X coordinate the faction home warp is at (will be blank if there is no faction home warp)
+- `%factions_faction_home_y%` - the Y coordinate the faction home warp is at (will be blank if there is no faction home warp)
+- `%factions_faction_home_z%` - the Z coordinate the faction home warp is at (will be blank if there is no faction home warp)
+- `%factions_faction_claims%` - the current number of claims of the faction the player is a member of
+- `%factions_faction_onlinemembers%` - the current number of online members of the faction the player is a member of
+- `%factions_faction_offlinemembers%` - the current number of offline members of the faction the player is a member of
+- `%factions_faction_allmembers%` - the current number of members of the faction the player is a member of
+- `%factions_faction_allies%` - the number of allied factions to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_allies_players%` - the number of allied players to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_allies_players_online%` - the number of allied players online to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_allies_players_offline%` - the number of allied players offline to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_enemies%` - the number of enemy factions to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_enemies_players%` - the number of enemy players to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_enemies_players_online%` - the number of enemy players online to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_enemies_players_offline%` - the number of enemy players offline to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_truces%` - the number of truce factions to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_truces_players%` - the number of truce players to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_truces_players_online%` - the number of truce players online to the faction the player is a member of (will be blank if they are not a member of a faction)
+- `%factions_faction_truces_players_offline%` - the number of truce players offline to the faction the player is a member of (will be blank if they are not a member of a faction)
+
+#### Territory Placeholders
+These placeholders work similarly to the Faction ones above, but instead of using the faction the player is currently a member of, they will use the faction the player is currently standing in.
+- `%factions_faction_territory_internal_id%` - The internal unique ID of the faction the player is standing in
+- `%factions_faction_territory_name%` - The name of the faction the player is standing in
+- `%factions_faction_territory_description%` - The description of the faction the player is standing in
+- `%factions_faction_territory_power%` - the current power of the faction the player is standing in
+- `%factions_faction_territory_powermax%` - the maximum amount of power that the faction the player is standing in can have
+- `%factions_faction_territory_powerboost%` - the current power boost that the faction the player is standing in has (if any)
+- `%factions_faction_territory_money_balance%` - the current money balance of the faction the player is standing in
+- `%factions_faction_territory_leader%` - the name of the faction leader of the faction the player is standing in
+- `%factions_faction_territory_founded%` - the founded date of the faction the player is standing in (format configurable in the config)
+- `%factions_faction_territory_peaceful%` - true/false if the faction the player is standing in is peaceful
+- `%factions_faction_territory_relation_color%` - the relationship color of the faction the player is standing in compared to the faction the player is a member of
+- `%factions_faction_territory_claims%` - the current number of claims of the faction the player is standing in
+- `%factions_faction_territory_onlinemembers%` - the current number of online members of the faction the player is standing in
+- `%factions_faction_territory_offlinemembers%` - the current number of offline members of the faction the player is standing in
+- `%factions_faction_territory_allmembers%` - the current number of members of the faction the player is standing in
+- `%factions_faction_territory_allies%` - the number of allied factions to the faction the player is standing in 
+- `%factions_faction_territory_allies_players%` - the number of allied players to the faction the player is standing in
+- `%factions_faction_territory_allies_players_online%` - the number of allied players online to the faction the player is standing in 
+- `%factions_faction_territory_allies_players_offline%` - the number of allied players offline to the faction the player is standing in
+- `%factions_faction_territory_enemies%` - the number of enemy factions to the faction the player is standing in
+- `%factions_faction_territory_enemies_players%` - the number of enemy players to the faction the player is standing in
+- `%factions_faction_territory_enemies_players_online%` - the number of enemy players online to the faction the player is standing in
+- `%factions_faction_territory_enemies_players_offline%` - the number of enemy players offline to the faction the player is standing in
+- `%factions_faction_territory_truces%` - the number of truce factions to the faction the player is standing in
+- `%factions_faction_territory_truces_players%` - the number of truce players to the faction the player is standing in
+- `%factions_faction_territory_truces_players_online%` - the number of truce players online to the faction the player is standing in
+- `%factions_faction_territory_truces_players_offline%` - the number of truce players offline to the faction the player is standing in
 
 #### Player Placeholders
 - `%factions_player_name%` - The player's name
@@ -1179,7 +1239,7 @@ Factions supports placeholders for use with other plugins via PlaceholderAPI. Th
 - `%rel_factions_relation_color%` - The relationship color of the player compared to another player (example: if a player is an ally, will use the configured ally color from the Factions configuration)
 
 #### Legacy Placeholders
-Please note that some legacy placeholders do still work/exist and are not documented in the list above, but they are not officially supported. We recommend using the above placeholders and only officially support those in the lists above.
+Please note that some legacy placeholders do still work/exist and are not documented in the lists above - they are not officially supported and are subject to removal in future versions. We recommend using the above placeholders and only officially support those in the lists above.
 
 ### Modifiers
 
